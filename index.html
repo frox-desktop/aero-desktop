@@ -242,6 +242,18 @@ body[data-theme="win98"] .toolbar{background:#c0c0c0}
 body[data-theme="win98"] .btn{background:#c0c0c0;border:2px outset #fff;border-radius:0;color:#000;box-shadow:none}
 body[data-theme="ubuntu"] .btn.primary{background:linear-gradient(180deg,#f07a45,#d64516);border-color:#a83a12}
 .inp{border:1px solid rgba(90,150,195,.7);border-radius:7px;padding:8px 10px;min-height:44px;background:#fff;color:#123;font-size:16px}
+/* clear (×) button inside search / name fields (see attachClear) */
+.fieldwrap{position:relative;display:block}
+.fieldwrap>input{width:100%;padding-right:46px}
+.wx-tools .fieldwrap{flex:1 1 150px;min-width:0}
+#launchpad .fieldwrap{width:min(340px,86vw)}
+label .fieldwrap{flex:1;min-width:0}
+.fieldclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(90,150,195,.45);background:linear-gradient(180deg,#fff,#dceffc);color:#33617f;font-size:19px;line-height:1;display:none;align-items:center;justify-content:center;padding:0;touch-action:manipulation;z-index:3;box-shadow:inset 0 1px 0 #fff;cursor:pointer}
+.fieldwrap.has-text .fieldclear,.fieldwrap:has(>input:not(:placeholder-shown)) .fieldclear{display:flex}
+.fieldclear:active{transform:translateY(-50%) scale(.9)}
+#launchpad .fieldclear{background:rgba(255,255,255,.28);color:#fff;border-color:rgba(255,255,255,.5)}
+body[data-theme="win98"] .fieldclear{border-radius:0;background:#c0c0c0;border:2px outset #fff;color:#000;box-shadow:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:12px}
 .gitem{border:1px solid transparent;background:none;border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;color:#17303f;word-break:break-all}
 .gitem:hover{background:rgba(120,200,245,.25)}
@@ -390,8 +402,8 @@ body[data-theme="aqua"] #dock.on{display:flex;position:absolute;left:50%;transfo
   radial-gradient(ellipse 60% 50% at 25% 80%,rgba(70,150,255,.4),transparent 65%),rgba(8,12,34,.55);
  backdrop-filter:blur(22px) saturate(1.3)}
 #launchpad.on{display:flex;animation:menuIn .22s ease-out}
-#launchpad input{width:min(340px,86vw);text-align:center;border-radius:11px;border:1px solid rgba(255,255,255,.5);
- background:rgba(255,255,255,.22);color:#fff;padding:9px 14px;min-height:42px;outline:none}
+#launchpad input{width:100%;text-align:center;border-radius:11px;border:1px solid rgba(255,255,255,.5);
+ background:rgba(255,255,255,.22);color:#fff;padding:9px 46px;min-height:42px;outline:none}
 #launchpad input::placeholder{color:rgba(255,255,255,.75)}
 #launchGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 10px;
  width:min(880px,100%);margin-top:34px}
@@ -990,7 +1002,7 @@ h2.sec:first-child{margin-top:0}
   </div>
   <div id="startMenu">
     <button class="shead" id="startHead"><span class="orb" style="--c1:#b8f0c8;--c2:#1fae62"><span class="glyph" id="startGlyph">使</span></span><span><span style="font-weight:700;font-size:17px;display:block" id="startName">使用者</span><span class="muted" id="startThemeName"></span></span></button>
-    <div id="startSearch"><input class="inp" id="startSearchInp" type="search" autocomplete="off"></div>
+    <div id="startSearch"><input class="inp" id="startSearchInp" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     <div id="startApps"></div>
     <div id="startFoot"></div>
   </div>
@@ -1015,7 +1027,7 @@ h2.sec:first-child{margin-top:0}
   <div class="pop" id="macMenu" role="menu"></div>
   <div id="dock" role="toolbar" aria-label="Dock"></div>
   <div id="launchpad" role="dialog" aria-label="Launchpad">
-    <input id="launchSearch" type="search" autocomplete="off">
+    <input id="launchSearch" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div id="launchGrid"></div>
   </div>
   <div class="pop" id="volPop"></div>
@@ -1795,7 +1807,8 @@ $("#startBtn").addEventListener("click",function(e){e.stopPropagation();
  if(!$("#startMenu").classList.contains("on"))$("#startSearchInp").value="";
  renderStart();$("#startMenu").classList.toggle("on");$("#volPop").classList.remove("on");closeDialPop()});
 $("#startHead").addEventListener("click",function(){$("#startMenu").classList.remove("on");openApp("settings")});
-$("#startSearchInp").addEventListener("input",function(){renderStart();this.focus()});
+$("#startSearchInp").addEventListener("input",function(e){if(e.isComposing)return;renderStart()});
+$("#startSearchInp").addEventListener("compositionend",renderStart);
 $("#clock").addEventListener("click",function(){openApp("calendar")});
 function hidePops(){$("#startMenu").classList.remove("on");$("#volPop").classList.remove("on");$("#ctxMenu").classList.remove("on");closeDialPop();closeMacMenu()}
 document.addEventListener("pointerdown",function(e){
@@ -2191,8 +2204,22 @@ document.addEventListener("click",function(e){
    the tap lands but no caret or keyboard appears. Re-assert focus on a
    short, still tap, synchronously inside the gesture (pointerup and
    touchend), which is what iOS requires to raise the keyboard. A
-   scroll (movement / pointercancel) or a long press never focuses. */
-var fieldTap=null;
+   scroll (movement / pointercancel) or a long press never focuses.
+   Repeat taps matter too: iOS keeps the field as first responder when
+   the keyboard is dismissed, so the field still looks focused while a
+   plain tap does nothing — no caret, no keyboard, delete key dead.
+   That state is detected via visualViewport (it shrinks while the
+   keyboard is up) and repaired with a blur+refocus inside the tap
+   gesture, restoring the selection so caret / selected text survive.
+   While the keyboard is up, taps are left entirely native so caret
+   placement and double-tap / long-press selection keep working. */
+var fieldTap=null,keyboardShrinkSeen=false,fieldRefocusSuppress=false;
+if(window.visualViewport)visualViewport.addEventListener("resize",function(){
+ if(visualViewport.height<innerHeight*0.82)keyboardShrinkSeen=true});
+function keyboardUp(){
+ return !!(window.visualViewport&&visualViewport.height<innerHeight*0.82)}
+function focusField(f){
+ try{f.focus({preventScroll:true})}catch(err){f.focus()}}
 function fieldOf(target){
  if(!target||!target.closest)return null;
  var f=target.closest("input,textarea,[contenteditable]");
@@ -2207,8 +2234,19 @@ function fieldTapFocus(target,x,y){
  if(!fieldTap)return;var st=fieldTap;
  if(Date.now()-st.t>900||Math.hypot(x-st.x,y-st.y)>14){fieldTap=null;return}
  if(fieldOf(target)!==st.f)return;
- if(document.activeElement!==st.f){
-  try{st.f.focus({preventScroll:true})}catch(err){st.f.focus()}}}
+ /* one gesture, one assist: the touchend trailing this pointerup (or
+    vice versa) must not fire a second time on stale state */
+ fieldTap=null;
+ var f=st.f;
+ if(document.activeElement!==f){focusField(f);return}
+ if(keyboardShrinkSeen&&!keyboardUp()){
+  var s=null,e2=null;
+  try{s=f.selectionStart;e2=f.selectionEnd}catch(err){}
+  fieldRefocusSuppress=true;
+  try{f.blur()}catch(err){}
+  focusField(f);
+  fieldRefocusSuppress=false;
+  try{if(s!=null)f.setSelectionRange(s,e2)}catch(err){}}}
 document.addEventListener("pointerdown",function(e){
  var f=fieldOf(e.target);
  fieldTap=f?{f:f,x:e.clientX,y:e.clientY,t:Date.now()}:null},{passive:true});
@@ -2218,6 +2256,52 @@ document.addEventListener("pointerup",function(e){
 document.addEventListener("touchend",function(e){
  var t=e.changedTouches&&e.changedTouches[0];
  if(t)fieldTapFocus(e.target,t.clientX,t.clientY)},{passive:true});
+/* last-resort focus inside the native click gesture itself */
+document.addEventListener("click",function(e){
+ var f=fieldOf(e.target);
+ if(f&&document.activeElement!==f)focusField(f)});
+/* Clear (×) button for search / name fields: deleting must never depend
+   on the keyboard coming back. Tapping × clears on pointerup (pointerdown
+   preventDefault keeps the field focused and the keyboard up),
+   fires a real input event so every search list re-renders, and puts
+   the caret back in the empty field ready for the next query. */
+function attachClear(input){
+ if(!input||input.__clearAttached||!input.parentNode)return;
+ input.__clearAttached=true;
+ var wrap=document.createElement("span");wrap.className="fieldwrap";
+ input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+ var btn=document.createElement("button");
+ btn.type="button";btn.className="fieldclear";btn.textContent="×";
+ btn.title=t("clear");btn.setAttribute("aria-label",t("clear"));
+ wrap.appendChild(btn);
+ function sync(){wrap.classList.toggle("has-text",!!input.value)}
+ input.addEventListener("input",sync);sync();
+ var lastClear=0;
+ function doClear(){
+  lastClear=Date.now();
+  if(input.value){
+   input.value="";sync();
+   input.dispatchEvent(new Event("input",{bubbles:true}))}
+  focusField(input);
+  try{input.setSelectionRange(0,0)}catch(err){}}
+ /* Clear on pointerup, not pointerdown: clearing re-renders the list
+    under the finger (start menu grid, clock rows, weather results)
+    and hides this button, so a trailing native click hit-tested
+    after a pointerdown-clear can land on whatever slid underneath
+    and open it. Pointerdown only keeps focus; pointerup clears and
+    arms the tap-synth guard so that trailing click is eaten. */
+ btn.addEventListener("pointerdown",function(e){
+  e.preventDefault();e.stopPropagation()});
+ btn.addEventListener("pointerup",function(e){
+  e.preventDefault();e.stopPropagation();
+  tapSynthGuard={t:Date.now(),x:e.clientX,y:e.clientY};
+  doClear()});
+ btn.addEventListener("click",function(e){
+  e.preventDefault();e.stopPropagation();
+  if(Date.now()-lastClear<700)return;
+  doClear()})}
+attachClear($("#startSearchInp"));
+attachClear($("#launchSearch"));
 /* click sound on UI (Vista/Aero/Win7) */
 document.addEventListener("click",function(e){if(e.target.closest("button,.dicon,.sapp,.gitem,.tab,.list li"))clickSound()});
 /* ================= bubbles (Aero/Vista/Win7/Aqua only) ================= */
@@ -2837,7 +2921,7 @@ function wxPopular(){
   .filter(Boolean)}
 APPFN.weather=function(body){
  body.innerHTML='<div class="pad">'
-  +'<div class="wx-tools"><input class="inp wx-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t("wxSearchPh"))+'" aria-label="'+esc(t("wxSearchPh"))+'">'
+  +'<div class="wx-tools"><input class="inp wx-q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t("wxSearchPh"))+'" aria-label="'+esc(t("wxSearchPh"))+'">'
   +'<button class="btn primary wx-search">🔍 '+esc(t("wxSearch"))+'</button>'
   +'<button class="btn wx-locate">📍 '+esc(t("wxLocate"))+'</button></div>'
   +'<div class="wx-results" hidden></div>'
@@ -2845,6 +2929,7 @@ APPFN.weather=function(body){
   +'<div class="wx-main" style="margin-top:12px"></div></div>';
  var q=body.querySelector(".wx-q"),results=body.querySelector(".wx-results"),
      chips=body.querySelector(".wx-chips"),main=body.querySelector(".wx-main");
+ attachClear(q);
  function renderChips(){normalizeWeather();
   chips.innerHTML=S.weather.places.map(function(p,i){
    return'<span class="wx-chip'+(i===S.weather.active?" on":"")+'">'
@@ -3007,8 +3092,12 @@ APPFN.weather=function(body){
  body.querySelector(".wx-search").addEventListener("click",doSearch);
  q.addEventListener("compositionstart",function(){composing=true});
  q.addEventListener("compositionend",function(){composing=false;doSearch()});
- q.addEventListener("input",function(){
-  if(composing)return;
+ q.addEventListener("blur",function(){composing=false});
+ q.addEventListener("input",function(e){
+  /* trust the event over the flag: a missed compositionend (tap away
+     mid-IME) must not leave search dead for later typing/deleting */
+  if(e.isComposing)return;
+  composing=false;
   clearTimeout(searchTimer);
   var v=q.value.trim();
   if(!v){searchSeq++;results.hidden=true;return}
@@ -3339,13 +3428,14 @@ APPFN.worldclock=function(body){
   +'<div class="clock-date"></div></div>'
   +'<div class="clock-head"><h2>'+esc(t("clockWorld"))+'</h2>'
   +'<span class="hint">'+esc(t("clockFavHint"))+'</span></div>'
-  +'<input class="inp clock-search" type="search" enterkeyhint="search" autocomplete="off" '
+  +'<input class="inp clock-search" type="text" enterkeyhint="search" autocomplete="off" '
   +'autocapitalize="off" spellcheck="false" placeholder="'+esc(t("clockSearchPh"))+'" '
   +'aria-label="'+esc(t("clockSearchPh"))+'">'
   +'<div class="clock-list" role="list"></div></div>';
  var search=body.querySelector(".clock-search"),
      list=body.querySelector(".clock-list"),
      localTz="";try{localTz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ attachClear(search);
  var refCity=null;
  for(var r=0;r<CITIES.length;r++)if(CITIES[r][3]===localTz){refCity=CITIES[r];break}
  var refName=refCity?cityName(refCity):t("clockLocalRef");
@@ -3421,7 +3511,10 @@ APPFN.worldclock=function(body){
  var composing=false;
  search.addEventListener("compositionstart",function(){composing=true});
  search.addEventListener("compositionend",function(){composing=false;renderList()});
- search.addEventListener("input",function(){if(!composing)renderList()});
+ search.addEventListener("blur",function(){composing=false});
+ search.addEventListener("input",function(e){
+  if(e.isComposing)return;
+  composing=false;renderList()});
  search.addEventListener("keydown",function(e){
   if(e.key==="Enter"){e.preventDefault();renderList()}
   if(e.key==="Escape"){search.value="";renderList()}});
@@ -3615,6 +3708,7 @@ APPFN.settings=function(body){
  html+='<h2 class="sec">'+esc(t("bsodEgg"))+'</h2><button class="btn" id="setCrash">☠ '+esc(t("bsodBtn"))+"</button></div>";
  body.innerHTML=html;
  var nameInp=body.querySelector("#setUserName");
+ attachClear(nameInp);
  function syncUserName(){
   S.userName=nameInp.value.slice(0,24);
   save();flushSave();renderUser();
@@ -3628,6 +3722,7 @@ APPFN.settings=function(body){
   if(e.key==="Enter"){e.preventDefault();syncUserName();nameInp.blur();
    toast(t("userNameLabel")+"："+userName()+" ✓")}});
  nameInp.addEventListener("change",function(){
+  if(fieldRefocusSuppress)return;
   S.userName=nameInp.value.trim().slice(0,24);nameInp.value=S.userName;
   save();flushSave();renderUser();
   toast(t("userNameLabel")+"："+userName()+" ✓")});
