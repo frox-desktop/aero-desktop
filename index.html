@@ -23,7 +23,10 @@ body{font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Hiragino Sans",s
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid rgba(43,155,228,.85);outline-offset:2px;border-radius:6px}
 .dicon:focus-visible,#loginMenu .lmItem:focus-visible{outline-offset:-1px}
-input,textarea,select{font:inherit;user-select:text}
+/* iOS Safari: with user-select:none on body, inputs stay uneditable
+   (no keyboard, no caret) unless -webkit-user-select:text is set here */
+input,textarea,select,[contenteditable]{font:inherit;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+.winbody input,.winbody textarea{pointer-events:auto;position:relative;z-index:2}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(90,140,180,.55);border-radius:6px}::-webkit-scrollbar-track{background:rgba(255,255,255,.25)}
 #screen{position:fixed;inset:0;overflow:hidden}
 /* ---------- theme variables ---------- */
@@ -230,7 +233,7 @@ body[data-theme="win98"] .toolbar{background:#c0c0c0}
 .btn.danger{background:linear-gradient(180deg,#ffb3a3,#e05252);color:#fff;border-color:#b03a3a}
 body[data-theme="win98"] .btn{background:#c0c0c0;border:2px outset #fff;border-radius:0;color:#000;box-shadow:none}
 body[data-theme="ubuntu"] .btn.primary{background:linear-gradient(180deg,#f07a45,#d64516);border-color:#a83a12}
-.inp{border:1px solid rgba(90,150,195,.7);border-radius:7px;padding:8px 10px;min-height:40px;background:#fff;color:#123}
+.inp{border:1px solid rgba(90,150,195,.7);border-radius:7px;padding:8px 10px;min-height:44px;background:#fff;color:#123;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:12px}
 .gitem{border:1px solid transparent;background:none;border-radius:10px;padding:10px 4px;text-align:center;font-size:12px;color:#17303f;word-break:break-all}
 .gitem:hover{background:rgba(120,200,245,.25)}
@@ -854,9 +857,38 @@ canvas.game{display:block;width:100%;background:#0b2a44}
 .photogrid figure{margin:0;cursor:pointer}
 .photogrid img{width:100%;height:96px;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,30,60,.3)}
 .photogrid figcaption{font-size:12px;text-align:center;margin-top:4px}
-.wclock{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;padding:12px}
-.wclock .card{text-align:center}
-.wclock .t{font-size:24px;font-weight:300}
+/* clock app: big analog face + digital local time, then the world list */
+.clockapp{padding:18px 16px 16px;max-width:560px;margin:0 auto}
+.clock-hero{text-align:center;padding:2px 0 4px}
+.clock-face{width:min(176px,52vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(30,110,170,.28))}
+.clock-digital{font-size:38px;font-weight:700;letter-spacing:.5px;color:#0d3a57;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.clock-digital .sec{font-size:20px;font-weight:600;opacity:.75}
+.clock-date{font-size:14px;color:#2c5a78;margin-top:2px}
+.clock-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 10px}
+.clock-head h2{font-size:17px;margin:0;color:#0d3a57}
+.clock-head .hint{font-size:12px;color:#5b7d94;text-align:right}
+.clock-search{width:100%;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 3px rgba(30,90,140,.15)}
+.clock-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.clock-row{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.78);border:1px solid rgba(130,185,225,.45);border-radius:16px;padding:10px 12px;box-shadow:0 3px 10px rgba(30,90,140,.10);min-width:0}
+.clock-row .dn{font-size:17px;flex:0 0 22px;text-align:center;line-height:1}
+.clock-row .meta{flex:1;min-width:0}
+.clock-row .city{font-size:16px;font-weight:700;color:#123a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock-row .city .ctry{font-size:12.5px;font-weight:500;color:#4a7089;margin-left:6px}
+.clock-row .city .tod{font-size:12px;font-weight:500;color:#7a97ab;margin-left:6px}
+.clock-row .sub{font-size:12.5px;color:#5b7d94;margin-top:1px;line-height:1.4;overflow-wrap:anywhere}
+.clock-row .time{font-size:19px;font-weight:600;color:#0d3a57;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.clock-row .fav{background:none;border:none;font-size:21px;line-height:1;color:#9db8ca;padding:8px 4px;min-width:40px;min-height:44px;flex:0 0 auto;touch-action:manipulation}
+.clock-row .fav.on{color:#f0a13a;text-shadow:0 1px 4px rgba(240,161,58,.55)}
+.clock-empty{text-align:center;color:#5b7d94;font-size:14px;line-height:1.65;padding:22px 14px;background:rgba(255,255,255,.6);border:1px dashed rgba(130,185,225,.6);border-radius:16px}
+body[data-theme="win98"] .clock-row,body[data-theme="win98"] .clock-empty{border-radius:0;background:#fff}
+body[data-theme="win98"] .clock-search{border-radius:0}
+@media (max-width:480px){
+ .clockapp{padding:14px 10px 12px}
+ .clock-digital{font-size:34px}
+ .clock-row{gap:8px;padding:9px 10px}
+ .clock-row .time{font-size:16.5px}
+ .clock-row .city{font-size:15px}
+}
 input[type=range]{accent-color:var(--accent);min-height:36px}
 select.inp{min-height:38px}
 label.row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;cursor:pointer;min-height:44px}
@@ -1108,15 +1140,19 @@ Object.assign(STR.ja,{userDefault:"ユーザー",userNameLabel:"ユーザー名"
 Object.assign(STR.en,{userDefault:"User",userNameLabel:"User name",userNameHint:"Shown on the login screen, Start menu and Messenger, saved in this device's browser. Leave blank for the default name."});
 Object.assign(STR.en,{dialOnline:"Dial-up connected",dialDuration:"Connected for",dialSpeedLabel:"Speed",dialData:"Transferred",dialOpen:"Open Dial-up",dialDisconnected:"Dial-up disconnected"});
 
+/* ---- clock app strings (cn is derived below) ---- */
+Object.assign(STR.zh,{clockLocal:"本地時間",clockWorld:"世界時鐘",clockFavHint:"點星星收藏常用城市",clockSearchPh:"搜尋城市或國家（例：中壢、東京、London）",clockNoResults:"找不到這個城市。試試只打城市名（不用加市／區／鄉／鎮）、改用英文拼音，或搜尋鄰近的大城市。",clockDay:"白天",clockNight:"夜晚",clockYesterday:"昨天",clockTomorrow:"明天",clockSame:"與{ref}相同",clockAheadH:"比{ref}快{n}小時",clockBehindH:"比{ref}慢{n}小時",clockAheadM:"比{ref}快{n}分鐘",clockBehindM:"比{ref}慢{n}分鐘",clockAheadHM:"比{ref}快{h}小時{m}分鐘",clockBehindHM:"比{ref}慢{h}小時{m}分鐘",clockLocalRef:"本地"});
+Object.assign(STR.ja,{clockLocal:"現在地の時刻",clockWorld:"世界時計",clockFavHint:"☆をタップしてお気に入りに",clockSearchPh:"都市や国を検索（例：東京、London）",clockNoResults:"都市が見つかりません。市・区などを付けずに名前だけ、または英語表記、近くの大きな都市でお試しください。",clockDay:"昼",clockNight:"夜",clockYesterday:"昨日",clockTomorrow:"明日",clockSame:"{ref}と同じ",clockAheadH:"{ref}より{n}時間進んでいます",clockBehindH:"{ref}より{n}時間遅れています",clockAheadM:"{ref}より{n}分進んでいます",clockBehindM:"{ref}より{n}分遅れています",clockAheadHM:"{ref}より{h}時間{m}分進んでいます",clockBehindHM:"{ref}より{h}時間{m}分遅れています",clockLocalRef:"現在地"});
+Object.assign(STR.en,{clockLocal:"Local time",clockWorld:"World clock",clockFavHint:"Tap a star to save a city",clockSearchPh:"Search city or country (e.g. Tokyo, London)",clockNoResults:"No city found. Try just the city name (without City/District), its English spelling, or a nearby larger city.",clockDay:"Daytime",clockNight:"Night",clockYesterday:"Yesterday",clockTomorrow:"Tomorrow",clockSame:"Same as {ref}",clockAheadH:"{n}h ahead of {ref}",clockBehindH:"{n}h behind {ref}",clockAheadM:"{n}m ahead of {ref}",clockBehindM:"{n}m behind {ref}",clockAheadHM:"{h}h {m}m ahead of {ref}",clockBehindHM:"{h}h {m}m behind {ref}",clockLocalRef:"local"});
 /* ---- weather / chrome strings (cn is derived below) ---- */
-Object.assign(STR.zh,{wxSearchPh:"搜尋城市（例：中壢、Tokyo、Paris）",wxSearch:"搜尋",wxSearching:"搜尋中…",wxPopular:"熱門城市",wxLocate:"目前位置",wxLocating:"定位中…",wxSaved:"收藏城市",wxRemovePlace:"移除這個城市",wxNoResults:"找不到這個城市，換個名稱試試。",wxSearchFail:"城市搜尋失敗，請檢查網路後再試。",wxGeoFail:"無法取得目前位置（可能未允許定位），可改用搜尋城市。",wxGeoUnsupported:"這台裝置不支援定位，可改用搜尋城市。",wxPlaceFull:"收藏已滿（12 個），先移除幾個再新增。",wxNetHint:"若你在中國大陸，Open-Meteo 可能無法連線；可稍後再試，或換個網路。",powerOn:"開機",selectLabel:"選擇",dialState:"撥接連線狀態"});
-Object.assign(STR.ja,{wxSearchPh:"都市を検索（例：東京、Paris）",wxSearch:"検索",wxSearching:"検索中…",wxPopular:"人気の都市",wxLocate:"現在地",wxLocating:"位置を取得中…",wxSaved:"保存した都市",wxRemovePlace:"この都市を削除",wxNoResults:"都市が見つかりません。別の名前で試してください。",wxSearchFail:"都市検索に失敗しました。接続を確認してください。",wxGeoFail:"現在地を取得できません（位置情報が許可されていない可能性）。都市検索をお試しください。",wxGeoUnsupported:"この端末は位置情報に対応していません。都市検索をお試しください。",wxPlaceFull:"保存できる都市は12件までです。先にいくつか削除してください。",wxNetHint:"Open-Meteo に接続できない地域では、時間をおいて再試行するか、別のネットワークをお試しください。",powerOn:"電源",selectLabel:"選択",dialState:"ダイヤルアップ接続状態"});
-Object.assign(STR.en,{wxSearchPh:"Search a city (e.g. Tokyo, Paris)",wxSearch:"Search",wxSearching:"Searching…",wxPopular:"Popular cities",wxLocate:"Current location",wxLocating:"Locating…",wxSaved:"Saved cities",wxRemovePlace:"Remove this city",wxNoResults:"No city found. Try another name.",wxSearchFail:"City search failed. Check your connection.",wxGeoFail:"Could not get your location (permission may be off). Try searching for a city.",wxGeoUnsupported:"This device does not support geolocation. Try searching for a city.",wxPlaceFull:"Saved cities are full (12). Remove a few first.",wxNetHint:"If you are in mainland China, Open-Meteo may be unreachable; try again later or switch networks.",powerOn:"Power",selectLabel:"Select",dialState:"Dial-up connection status"});
+Object.assign(STR.zh,{wxSearchPh:"搜尋城市／鄉鎮（例：中壢、平鎮、Tokyo）",wxSearch:"搜尋",wxSearching:"搜尋中…",wxPopular:"熱門城市",wxLocate:"目前位置",wxLocating:"定位中…",wxSaved:"收藏城市",wxRemovePlace:"移除這個城市",wxNoResults:"找不到這個地點。試試只打地名（不用加市／區／鄉／鎮）、改用英文拼音，或搜尋鄰近的大城市。",wxSearchFail:"城市搜尋失敗，請檢查網路後再試。",wxGeoFail:"無法取得目前位置（可能未允許定位），可改用搜尋城市。",wxGeoUnsupported:"這台裝置不支援定位，可改用搜尋城市。",wxPlaceFull:"收藏已滿（12 個），先移除幾個再新增。",wxNetHint:"若你在中國大陸，Open-Meteo 可能無法連線；可稍後再試，或換個網路。",powerOn:"開機",selectLabel:"選擇",dialState:"撥接連線狀態"});
+Object.assign(STR.ja,{wxSearchPh:"都市・町を検索（例：八王子、東京、Paris）",wxSearch:"検索",wxSearching:"検索中…",wxPopular:"人気の都市",wxLocate:"現在地",wxLocating:"位置を取得中…",wxSaved:"保存した都市",wxRemovePlace:"この都市を削除",wxNoResults:"見つかりません。市・区などを付けずに名前だけ、または英語表記、近くの大きな都市でお試しください。",wxSearchFail:"都市検索に失敗しました。接続を確認してください。",wxGeoFail:"現在地を取得できません（位置情報が許可されていない可能性）。都市検索をお試しください。",wxGeoUnsupported:"この端末は位置情報に対応していません。都市検索をお試しください。",wxPlaceFull:"保存できる都市は12件までです。先にいくつか削除してください。",wxNetHint:"Open-Meteo に接続できない地域では、時間をおいて再試行するか、別のネットワークをお試しください。",powerOn:"電源",selectLabel:"選択",dialState:"ダイヤルアップ接続状態"});
+Object.assign(STR.en,{wxSearchPh:"Search a city or town (e.g. Zhongli, Tokyo)",wxSearch:"Search",wxSearching:"Searching…",wxPopular:"Popular cities",wxLocate:"Current location",wxLocating:"Locating…",wxSaved:"Saved cities",wxRemovePlace:"Remove this city",wxNoResults:"No place found. Try just the name (without City/District), another spelling, or a nearby larger city.",wxSearchFail:"City search failed. Check your connection.",wxGeoFail:"Could not get your location (permission may be off). Try searching for a city.",wxGeoUnsupported:"This device does not support geolocation. Try searching for a city.",wxPlaceFull:"Saved cities are full (12). Remove a few first.",wxNetHint:"If you are in mainland China, Open-Meteo may be unreachable; try again later or switch networks.",powerOn:"Power",selectLabel:"Select",dialState:"Dial-up connection status"});
 /* ---- Simplified Chinese: derived from the Traditional strings with a
    phrase table (mainland wording) + character map, so every UI string
    added to STR.zh is simplified automatically. ---- */
 var SC_PHRASES=[["螢幕保護程式","屏幕保护程序"],["檔案總管","文件管理器"],["磁碟重組","磁盘碎片整理"],["使用者名稱","用户名"],["登入畫面","登录界面"],["開始選單","开始菜单"],["即時通訊","即时通讯"],["數據機","调制解调器"],["撥接上網","拨号上网"],["中斷連線","断开连接"],["連線速度","连接速度"],["系統監視","系统监控"],["新增資料夾","新建文件夹"],["新增小工具","添加小工具"],["加入照片","添加照片"],["加入書籤","添加书签"],["歷史紀錄","历史记录"],["重新整理","刷新"],["播放清單","播放列表"],["標題列","标题栏"],["電源鈕","电源按钮"],["小畫家","画图"],["踩地雷","扫雷"],["接龍","纸牌"],["彈珠台","弹球台"],["計算機","计算器"],["行事曆","日历"],["便利貼","便签"],["部落格","博客"],["回收筒","回收站"],["資料夾","文件夹"],["已新增","已添加"],["重組中","碎片整理中"],["裝置","设备"],["分頁","标签页"],["開啟","打开"],["載入","加载"],["傳送","发送"],["磁碟","磁盘"],["桌布","壁纸"],["螢幕","屏幕"],["記憶體","内存"],["滑鼠","鼠标"],["訊息","消息"],["影片","视频"],["軟體","软件"],["網路","网络"],["程式","程序"],["檔案","文件"],["預設","默认"],["匯出","导出"],["匯入","导入"],["搜尋","搜索"],["登入","登录"],["帳號","账号"],["使用者","用户"],["介面","界面"],["設定","设置"],["圖示","图标"],["視窗","窗口"],["選單","菜单"],["拖曳","拖动"],["相簿","相册"],["儲存","保存"],["剪下","剪切"],["貼上","粘贴"],["上一層","上一级"],["聯絡人","联系人"],["線上","在线"],["珍奶","珍珠奶茶"],["撥接","拨号"],["連線","连接"],["燒錄","刻录"],["轉檔","转换"],["掃毒","杀毒"],["記事本","记事本"],["記事","笔记"],["筆刷","画笔"],["點擊聲","点击音效"],["執行","运行"],["傢俱","家具"],["裝潢","装修"],["連結","链接"],["目前位置","当前位置"]];
-var SC_CHARS="並并來来們们倫伦側侧備备傳传儲储兩两刪删剛刚動动勝胜匯汇啟启單单嗎吗嗶哔嚇吓圖图執执報报場场夾夹奧奥寫写寵宠將将尋寻層层帳账幾几庫库張张彈弹當当複复憶忆懷怀戰战戲戏掃扫換换撥拨擇择擊击擋挡擔担據据擬拟擾扰敗败數数斷断於于曆历書书會会東东極极樂乐標标機机檔档檢检欄栏歡欢歷历氣气沒没準准溫温濕湿瀏浏為为無无燒烧爾尔牠它狀状獨独畫画發发監监確确碼码磯矶種种稱称筆笔籤签純纯細细終终組组結结絡络統统經经綠绿維维網网線线編编縮缩總总羅罗聖圣聯联聲声聽听腦脑與与舊旧華华蓋盖藍蓝蘭兰處处號号螢萤裝装裡里製制規规視视覽览觀观計计訊讯記记訝讶設设註注試试話话該该認认語语誤误說说請请諾诺證证護护讀读貓猫買买貼贴資资贏赢軟软載载輸输轉转辦办這这連连進进遊游過过達达遠远選选還还邊边鈕钮銀银錄录錯错鍵键鐘钟長长閉闭開开間间閱阅關关陣阵陰阴隱隐離离雲云電电霧雾靈灵靜静頁页項项預预顆颗題题顏颜類类顯显風风餵喂馬马驗验驚惊體体魚鱼點点龍龙個个別别問问後后愛爱態态漸渐現现產产見见頂顶區区縣县鄉乡镇镇臺台灣湾園园壢坜義义蓮莲門门廣广慶庆漢汉鄭郑蘇苏寧宁錫锡島岛瀋沈陽阳濱滨濟济廈厦貴贵烏乌魯鲁齊齐薩萨莊庄臨临濰潍煙烟許许駐驻峽峡鶴鹤廳厅樓楼牆墙紙纸詞词彙汇辭辞譯译輯辑鎖锁鑰钥冊册識识權权員员訪访週周農农節节賀贺滿满陸陆國国際际內内晉晋陝陕遼辽滬沪粵粤閩闽贛赣乾干麼么讓让應应覺觉適适務务業业質质價价錢钱費费戶户票票稅税運运盤盘觸触頻频鏡镜頭头禮礼謝谢對对幫帮親亲學学习习課课師师議议專专飯饭車车購购優优醫医藥药娛娱聞闻雜杂誌志環环約约貿贸論论藝艺術术創创賽赛軍军獎奖營营養养妝妆鳥鸟樹树嶼屿橋桥樑梁築筑輛辆駕驾駛驶飛飞輪轮郵邮遞递倉仓險险財财訴诉訟讼決决療疗診诊績绩畢毕漁渔銷销飲饮紡纺織织飾饰寶宝葉叶膚肤髮发廚厨衛卫寢寝燈灯積积飼饲窩窝籠笼潔洁殼壳攝摄腳脚閃闪響响麥麦競竞虛虚實实擴扩紗纱紋纹繡绣團团賣卖練练兒儿託托殯殡儀仪壽寿賠赔貸贷兌兑寬宽帶带樁桩廢废評评諮咨詢询審审係系勞劳聘聘調调爭争蘋苹佈布穩稳貨货訂订導导訓训輔辅掛挂鋼钢磚砖膠胶塗涂黏粘屬属鋁铝鏽锈銅铜鐵铁鉛铅劃划賃赁時时暫暂熱热紅红凍冻紐纽韓韩亞亚賓宾鏈链";
+var SC_CHARS="並并來来們们倫伦側侧備备傳传儲储兩两刪删剛刚動动勝胜匯汇啟启單单嗎吗嗶哔嚇吓圖图執执報报場场夾夹奧奥寫写寵宠將将尋寻層层帳账幾几庫库張张彈弹當当複复憶忆懷怀戰战戲戏掃扫換换撥拨擇择擊击擋挡擔担據据擬拟擾扰敗败數数斷断於于曆历書书會会東东極极樂乐標标機机檔档檢检欄栏歡欢歷历氣气沒没準准溫温濕湿瀏浏為为無无燒烧爾尔牠它狀状獨独畫画發发監监確确碼码磯矶種种稱称筆笔籤签純纯細细終终組组結结絡络統统經经綠绿維维網网線线編编縮缩總总羅罗聖圣聯联聲声聽听腦脑與与舊旧華华蓋盖藍蓝蘭兰處处號号螢萤裝装裡里製制規规視视覽览觀观計计訊讯記记訝讶設设註注試试話话該该認认語语誤误說说請请諾诺證证護护讀读貓猫買买貼贴資资贏赢軟软載载輸输轉转辦办這这連连進进遊游過过達达遠远選选還还邊边鈕钮銀银錄录錯错鍵键鐘钟長长閉闭開开間间閱阅關关陣阵陰阴隱隐離离雲云電电霧雾靈灵靜静頁页項项預预顆颗題题顏颜類类顯显風风餵喂馬马驗验驚惊體体魚鱼點点龍龙個个別别問问後后愛爱態态漸渐現现產产見见頂顶區区縣县鄉乡镇镇臺台灣湾園园壢坜義义蓮莲門门廣广慶庆漢汉鄭郑蘇苏寧宁錫锡島岛瀋沈陽阳濱滨濟济廈厦貴贵烏乌魯鲁齊齐薩萨莊庄臨临濰潍煙烟許许駐驻峽峡鶴鹤廳厅樓楼牆墙紙纸詞词彙汇辭辞譯译輯辑鎖锁鑰钥冊册識识權权員员訪访週周農农節节賀贺滿满陸陆國国際际內内晉晋陝陕遼辽滬沪粵粤閩闽贛赣乾干麼么讓让應应覺觉適适務务業业質质價价錢钱費费戶户票票稅税運运盤盘觸触頻频鏡镜頭头禮礼謝谢對对幫帮親亲學学习习課课師师議议專专飯饭車车購购優优醫医藥药娛娱聞闻雜杂誌志環环約约貿贸論论藝艺術术創创賽赛軍军獎奖營营養养妝妆鳥鸟樹树嶼屿橋桥樑梁築筑輛辆駕驾駛驶飛飞輪轮郵邮遞递倉仓險险財财訴诉訟讼決决療疗診诊績绩畢毕漁渔銷销飲饮紡纺織织飾饰寶宝葉叶膚肤髮发廚厨衛卫寢寝燈灯積积飼饲窩窝籠笼潔洁殼壳攝摄腳脚閃闪響响麥麦競竞虛虚實实擴扩紗纱紋纹繡绣團团賣卖練练兒儿託托殯殡儀仪壽寿賠赔貸贷兌兑寬宽帶带樁桩廢废評评諮咨詢询審审係系勞劳聘聘調调爭争蘋苹佈布穩稳貨货訂订導导訓训輔辅掛挂鋼钢磚砖膠胶塗涂黏粘屬属鋁铝鏽锈銅铜鐵铁鉛铅劃划賃赁時时暫暂熱热紅红凍冻紐纽韓韩亞亚賓宾鏈链鎮镇";
 var SC_MAP={};for(var _i=0;_i<SC_CHARS.length;_i+=2)SC_MAP[SC_CHARS[_i]]=SC_CHARS[_i+1];
 function toSC(s){s=String(s==null?"":s);
  for(var i=0;i<SC_PHRASES.length;i++)s=s.split(SC_PHRASES[i][0]).join(SC_PHRASES[i][1]);
@@ -1127,6 +1163,11 @@ STR.cn.wxSearchPh="搜索城市（例：北京、上海、Tokyo）";
 STR.cn.wxNetHint="如果你在中国大陆，Open-Meteo 可能无法连接；可稍后再试，或换个网络。";
 STR.cn.embedNote="若页面空白，代表该网站禁止嵌入（在中国大陆，部分境外网站也可能无法打开），请用右上按钮在新标签页打开。";
 STR.cn.rssFail="此 RSS 来源被浏览器 CORS 策略拦截，无法直接读取（在中国大陆，部分境外来源也可能无法连接）。可点下方链接在新标签页阅读原文。";
+var TC_MAP={};for(var _ti=0;_ti<SC_CHARS.length;_ti+=2){
+ var _sc=SC_CHARS[_ti+1];
+ if("台里后干面钟汇历发准涂".indexOf(_sc)<0&&!TC_MAP[_sc])TC_MAP[_sc]=SC_CHARS[_ti]}
+function toTC(s){s=String(s==null?"":s);var out="";
+ for(var i=0;i<s.length;i++)out+=TC_MAP[s[i]]||s[i];return out}
 function maybeSC(s){return S.lang==="cn"?toSC(s):s}
 function locName(o){if(!o)return"";return o[S.lang]||(S.lang==="cn"?toSC(o.zh||""):(o.zh||""))}
 function locale(){return S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":S.lang==="cn"?"zh-CN":"zh-TW"}
@@ -1146,7 +1187,7 @@ var APPS=[
 {id:"music",g:"♪",c:["#c39bf7","#7a4fd0"],n:{zh:"音樂播放器",ja:"音楽プレーヤー",en:"Music"},desk:1},
 {id:"notepad",g:"☰",c:["#bfe9fb","#4a90c4"],n:{zh:"記事本",ja:"メモ帳",en:"Notepad"},desk:1},
 {id:"weather",g:"☀",c:["#ffe27a","#f0a13a"],n:{zh:"天氣",ja:"天気",en:"Weather"},desk:1},
-{id:"worldclock",g:"◷",c:["#8fe3d8","#1a9e8f"],n:{zh:"世界時鐘",ja:"世界時計",en:"World Clock"}},
+{id:"worldclock",g:"◷",c:["#8fe3d8","#1a9e8f"],n:{zh:"時鐘",ja:"時計",en:"Clock"}},
 {id:"messenger",g:"✉",c:["#8fd8a8","#1fae62"],n:{zh:"即時通訊",ja:"メッセンジャー",en:"Messenger"},desk:1},
 {id:"solitaire",g:"♠",c:["#f7f7f7","#5a7a94"],n:{zh:"接龍",ja:"ソリティア",en:"Solitaire"}},
 {id:"mines",g:"✸",c:["#c9d6e2","#54687a"],n:{zh:"踩地雷",ja:"マインスイーパー",en:"Minesweeper"},desk:1},
@@ -2031,6 +2072,7 @@ function openApp(id){audio();
  var W=Math.min(760,innerWidth-16),H=Math.min(560,innerHeight-76);
  if(["calc","mines","petapp","dialup"].indexOf(id)>=0){W=Math.min(430,innerWidth-16);H=Math.min(600,innerHeight-76)}
  if(id==="browser"||id==="aquarium"||id==="pinball"){W=Math.min(900,innerWidth-12);H=Math.min(640,innerHeight-70)}
+ if(id==="worldclock"){W=Math.min(520,innerWidth-16);H=Math.min(700,innerHeight-76)}
  var off=(winSeq++%6)*26;
  el.style.width=W+"px";el.style.height=H+"px";
  /* cascade offset must never push the window (and its X button) off-screen:
@@ -2673,8 +2715,9 @@ function wxDisplayName(p){return(p.located&&!p.admin&&!p.country)?t("wxLocate"):
 function wxSetActive(i){normalizeWeather();S.weather.active=i;save();refreshWeatherWidgets()}
 function wxAddPlace(place){normalizeWeather();
  for(var i=0;i<S.weather.places.length;i++){var p=S.weather.places[i];
-  if((place.geoId&&p.geoId===place.geoId)||(Math.abs(p.lat-place.lat)<0.08&&Math.abs(p.lon-place.lon)<0.08)){
+  if((place.geoId&&p.geoId===place.geoId)||(Math.abs(p.lat-place.lat)<0.02&&Math.abs(p.lon-place.lon)<0.02)){
    S.weather.active=i;save();refreshWeatherWidgets();return true}}
+ delete place._score;
  if(S.weather.places.length>=WX_MAX){toast(t("wxPlaceFull"));return false}
  S.weather.places.push(place);S.weather.active=S.weather.places.length-1;
  save();refreshWeatherWidgets();return true}
@@ -2717,25 +2760,40 @@ var WX_PRESETS=[
 ["首爾","ソウル","Seoul",37.567,126.978,"Asia/Seoul","韓國","South Korea"],["曼谷","バンコク","Bangkok",13.756,100.502,"Asia/Bangkok","泰國","Thailand"],["新加坡","シンガポール","Singapore",1.352,103.82,"Asia/Singapore","新加坡","Singapore"],["吉隆坡","クアラルンプール","Kuala Lumpur",3.139,101.687,"Asia/Kuala_Lumpur","馬來西亞","Malaysia"],["雅加達","ジャカルタ","Jakarta",-6.209,106.846,"Asia/Jakarta","印尼","Indonesia"],["馬尼拉","マニラ","Manila",14.6,120.984,"Asia/Manila","菲律賓","Philippines"],["河內","ハノイ","Hanoi",21.028,105.854,"Asia/Ho_Chi_Minh","越南","Vietnam"],
 ["雪梨","シドニー","Sydney",-33.869,151.209,"Australia/Sydney","澳洲","Australia"],["墨爾本","メルボルン","Melbourne",-37.814,144.963,"Australia/Melbourne","澳洲","Australia"],["奧克蘭","オークランド","Auckland",-36.849,174.763,"Pacific/Auckland","紐西蘭","New Zealand"],
 ["倫敦","ロンドン","London",51.507,-0.128,"Europe/London","英國","United Kingdom"],["巴黎","パリ","Paris",48.857,2.352,"Europe/Paris","法國","France"],["柏林","ベルリン","Berlin",52.52,13.405,"Europe/Berlin","德國","Germany"],["羅馬","ローマ","Rome",41.903,12.496,"Europe/Rome","義大利","Italy"],["馬德里","マドリード","Madrid",40.417,-3.704,"Europe/Madrid","西班牙","Spain"],["阿姆斯特丹","アムステルダム","Amsterdam",52.368,4.904,"Europe/Amsterdam","荷蘭","Netherlands"],
-["紐約","ニューヨーク","New York",40.713,-74.006,"America/New_York","美國","United States"],["洛杉磯","ロサンゼルス","Los Angeles",34.052,-118.244,"America/Los_Angeles","美國","United States"],["舊金山","サンフランシスコ","San Francisco",37.775,-122.419,"America/Los_Angeles","美國","United States"],["芝加哥","シカゴ","Chicago",41.878,-87.63,"America/Chicago","美國","United States"],["多倫多","トロント","Toronto",43.653,-79.383,"America/Toronto","加拿大","Canada"],["溫哥華","バンクーバー","Vancouver",49.283,-123.121,"America/Vancouver","加拿大","Canada"],["檀香山","ホノルル","Honolulu",21.307,-157.858,"Pacific/Honolulu","美國","United States"]];
+["紐約","ニューヨーク","New York",40.713,-74.006,"America/New_York","美國","United States"],["洛杉磯","ロサンゼルス","Los Angeles",34.052,-118.244,"America/Los_Angeles","美國","United States"],["舊金山","サンフランシスコ","San Francisco",37.775,-122.419,"America/Los_Angeles","美國","United States"],["芝加哥","シカゴ","Chicago",41.878,-87.63,"America/Chicago","美國","United States"],["多倫多","トロント","Toronto",43.653,-79.383,"America/Toronto","加拿大","Canada"],["溫哥華","バンクーバー","Vancouver",49.283,-123.121,"America/Vancouver","加拿大","Canada"],["檀香山","ホノルル","Honolulu",21.307,-157.858,"Pacific/Honolulu","美國","United States"],
+["板橋","板橋","Banqiao",25.014,121.467,"Asia/Taipei","台灣","Taiwan"],["三重","三重","Sanchong",25.062,121.487,"Asia/Taipei","台灣","Taiwan"],["中和","中和","Zhonghe",24.993,121.499,"Asia/Taipei","台灣","Taiwan"],["永和","永和","Yonghe",25.009,121.515,"Asia/Taipei","台灣","Taiwan"],["新店","新店","Xindian",24.968,121.541,"Asia/Taipei","台灣","Taiwan"],["淡水","淡水","Tamsui",25.176,121.44,"Asia/Taipei","台灣","Taiwan"],["平鎮","平鎮","Pingzhen",24.945,121.215,"Asia/Taipei","台灣","Taiwan"],["八德","八德","Bade",24.929,121.297,"Asia/Taipei","台灣","Taiwan"],["楊梅","楊梅","Yangmei",24.912,121.146,"Asia/Taipei","台灣","Taiwan"],["蘆竹","蘆竹","Luzhu",25.045,121.292,"Asia/Taipei","台灣","Taiwan"],["龜山","亀山","Guishan",25.02,121.333,"Asia/Taipei","台灣","Taiwan"],["大溪","大渓","Daxi",24.881,121.287,"Asia/Taipei","台灣","Taiwan"],["龍潭","龍潭","Longtan",24.864,121.216,"Asia/Taipei","台灣","Taiwan"],["復興","復興","Fuxing",24.822,121.35,"Asia/Taipei","台灣","Taiwan"],["竹北","竹北","Zhubei",24.833,121.012,"Asia/Taipei","台灣","Taiwan"],["竹東","竹東","Zhudong",24.737,121.095,"Asia/Taipei","台灣","Taiwan"],["頭份","頭份","Toufen",24.687,120.912,"Asia/Taipei","台灣","Taiwan"],["豐原","豊原","Fengyuan",24.253,120.718,"Asia/Taipei","台灣","Taiwan"],["大里","大里","Dali",24.099,120.68,"Asia/Taipei","台灣","Taiwan"],["員林","員林","Yuanlin",23.958,120.573,"Asia/Taipei","台灣","Taiwan"],["鹿港","鹿港","Lugang",24.058,120.435,"Asia/Taipei","台灣","Taiwan"],["埔里","埔里","Puli",23.967,120.967,"Asia/Taipei","台灣","Taiwan"],["草屯","草屯","Caotun",23.983,120.687,"Asia/Taipei","台灣","Taiwan"],["斗六","斗六","Douliu",23.711,120.544,"Asia/Taipei","台灣","Taiwan"],["朴子","朴子","Puzi",23.465,120.245,"Asia/Taipei","台灣","Taiwan"],["新營","新営","Xinying",23.307,120.315,"Asia/Taipei","台灣","Taiwan"],["永康","永康","Yongkang",23.031,120.256,"Asia/Taipei","台灣","Taiwan"],["鳳山","鳳山","Fengshan",22.627,120.356,"Asia/Taipei","台灣","Taiwan"],["岡山","岡山","Gangshan",22.793,120.295,"Asia/Taipei","台灣","Taiwan"],["潮州","潮州","Chaozhou",22.55,120.543,"Asia/Taipei","台灣","Taiwan"],["東港","東港","Donggang",22.465,120.448,"Asia/Taipei","台灣","Taiwan"],["恆春","恒春","Hengchun",21.946,120.746,"Asia/Taipei","台灣","Taiwan"],["羅東","羅東","Luodong",24.677,121.77,"Asia/Taipei","台灣","Taiwan"],["蘇澳","蘇澳","Su'ao",24.596,121.852,"Asia/Taipei","台灣","Taiwan"],["玉里","玉里","Yuli",23.333,121.316,"Asia/Taipei","台灣","Taiwan"],["成功","成功","Chenggong",23.1,121.37,"Asia/Taipei","台灣","Taiwan"],
+["昆山","崑山","Kunshan",31.385,120.981,"Asia/Shanghai","中國","China"],["義烏","義烏","Yiwu",29.306,120.075,"Asia/Shanghai","中國","China"],["慈溪","慈渓","Cixi",30.169,121.266,"Asia/Shanghai","中國","China"],["晉江","晋江","Jinjiang",24.782,118.552,"Asia/Shanghai","中國","China"],["石獅","石獅","Shishi",24.733,118.644,"Asia/Shanghai","中國","China"],["佛山","仏山","Foshan",23.022,113.122,"Asia/Shanghai","中國","China"],["東莞","東莞","Dongguan",23.021,113.752,"Asia/Shanghai","中國","China"],["無錫","無錫","Wuxi",31.491,120.312,"Asia/Shanghai","中國","China"],["寧波","寧波","Ningbo",29.868,121.544,"Asia/Shanghai","中國","China"],["溫州","温州","Wenzhou",27.994,120.699,"Asia/Shanghai","中國","China"],["泉州","泉州","Quanzhou",24.874,118.676,"Asia/Shanghai","中國","China"],["洛陽","洛陽","Luoyang",34.62,112.454,"Asia/Shanghai","中國","China"],["煙台","煙台","Yantai",37.464,121.448,"Asia/Shanghai","中國","China"],["唐山","唐山","Tangshan",39.63,118.18,"Asia/Shanghai","中國","China"],["三亞","三亜","Sanya",18.252,109.512,"Asia/Shanghai","中國","China"],
+["名古屋","名古屋","Nagoya",35.181,136.906,"Asia/Tokyo","日本","Japan"],["橫濱","横浜","Yokohama",35.444,139.638,"Asia/Tokyo","日本","Japan"],["神戶","神戸","Kobe",34.69,135.196,"Asia/Tokyo","日本","Japan"],["福岡","福岡","Fukuoka",33.59,130.402,"Asia/Tokyo","日本","Japan"],["札幌","札幌","Sapporo",43.062,141.354,"Asia/Tokyo","日本","Japan"],["仙台","仙台","Sendai",38.268,140.869,"Asia/Tokyo","日本","Japan"],["廣島","広島","Hiroshima",34.385,132.455,"Asia/Tokyo","日本","Japan"],["那霸","那覇","Naha",26.212,127.679,"Asia/Tokyo","日本","Japan"],["八王子","八王子","Hachioji",35.666,139.316,"Asia/Tokyo","日本","Japan"],["鎌倉","鎌倉","Kamakura",35.319,139.547,"Asia/Tokyo","日本","Japan"],["小樽","小樽","Otaru",43.191,141.003,"Asia/Tokyo","日本","Japan"],["釜山","釜山","Busan",35.18,129.076,"Asia/Seoul","韓國","South Korea"]];
 function wxPresetPlace(p){
  return{name:S.lang==="ja"?p[1]:S.lang==="en"?p[2]:S.lang==="cn"?toSC(p[0]):p[0],
   admin:"",country:S.lang==="en"?p[7]:S.lang==="cn"?toSC(p[6]):p[6],
   lat:p[3],lon:p[4],tz:p[5],geoId:null,located:false}}
-function wxPresetSearch(q){
- q=q.toLowerCase().replace(/\s+/g,"").replace(/臺/g,"台");
- if(!q)return[];
- return WX_PRESETS.filter(function(p){
-  return p[0].replace(/臺/g,"台").indexOf(q)>=0||toSC(p[0]).indexOf(q)>=0
-   ||p[1].indexOf(q)>=0||p[2].toLowerCase().replace(/\s+/g,"").indexOf(q)>=0})
-  .slice(0,8).map(wxPresetPlace)}
+function wxScoreName(name,query){
+ var h=normSearch(name),q=normSearch(query),qs=normSearch(stripPlaceSuffix(query));
+ if(!h||!q)return 0;
+ if(h===q||h===qs||normSearch(stripPlaceSuffix(name))===qs)return 100;
+ if(h.indexOf(q)===0||h.indexOf(qs)===0)return 80;
+ if(h.indexOf(q)>=0||h.indexOf(qs)>=0)return 60;
+ if(qs.length>=3&&isSubseq(qs,h))return 25;
+ return 0}
+function wxPresetSearch(rawQ){
+ var q=String(rawQ||"").trim();if(!q)return[];
+ return WX_PRESETS.map(function(p){
+   var score=Math.max(wxScoreName(p[0],q),wxScoreName(toSC(p[0]),q),
+    wxScoreName(p[1],q),wxScoreName(p[2],q),
+    Math.min(70,wxScoreName(p[6],q)),Math.min(70,wxScoreName(p[7],q)));
+   return{p:p,score:score?score+15:0}})
+  .filter(function(x){return x.score>0})
+  .sort(function(a,b){return b.score-a.score})
+  .slice(0,8)
+  .map(function(x){var place=wxPresetPlace(x.p);place._score=x.score;return place})}
 function wxPopular(){
  return["台北","北京","上海","東京","首爾","香港","曼谷","新加坡","倫敦","巴黎","紐約","雪梨"]
   .map(function(n){for(var i=0;i<WX_PRESETS.length;i++)if(WX_PRESETS[i][0]===n)return wxPresetPlace(WX_PRESETS[i]);return null})
   .filter(Boolean)}
 APPFN.weather=function(body){
  body.innerHTML='<div class="pad">'
-  +'<div class="wx-tools"><input class="inp wx-q" type="search" placeholder="'+esc(t("wxSearchPh"))+'" aria-label="'+esc(t("wxSearch"))+'">'
+  +'<div class="wx-tools"><input class="inp wx-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t("wxSearchPh"))+'" aria-label="'+esc(t("wxSearchPh"))+'">'
   +'<button class="btn primary wx-search">🔍 '+esc(t("wxSearch"))+'</button>'
   +'<button class="btn wx-locate">📍 '+esc(t("wxLocate"))+'</button></div>'
   +'<div class="wx-results" hidden></div>'
@@ -2801,29 +2859,79 @@ APPFN.weather=function(body){
    if(wxAddPlace(list[+b.dataset.i])){results.hidden=true;q.value="";renderChips();load(false)}})})}
  function apiSearch(name){
   var lang=S.lang==="ja"?"ja":S.lang==="en"?"en":"zh";
-  return fetchJSON("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)
-   +"&count=8&language="+lang+"&format=json",12000).then(function(j){
-   var list=(j&&j.results)||[];
-   if(!list.length&&name.indexOf("台")>=0&&name.indexOf("臺")<0)return apiSearch(name.replace(/台/g,"臺"));
-   return list.map(function(r){
-    var admin=(r.admin2&&r.admin2!==r.name)?r.admin2:(r.admin1||"");
-    if(admin.indexOf(" or ")>=0)admin=admin.split(" or ").pop();
-    if(admin===r.country)admin="";
-    var place={name:r.name,admin:admin,country:r.country||"",lat:r.latitude,lon:r.longitude,
-     tz:r.timezone||"",geoId:r.id||null,located:false};
-    if(S.lang==="cn"){place.name=toSC(place.name);place.admin=toSC(place.admin);place.country=toSC(place.country)}
-    return place})})}
- function doSearch(){var name=q.value.trim();
+  var base=name.trim(),stripped=stripPlaceSuffix(base);
+  /* GeoNames (behind Open-Meteo) is picky: 蘇州/義烏 only match in
+     simplified form, 中壢區/復興鄉 only without the suffix, while
+     埔里鎮/鎌倉市 only match with it. Query every spelling variant in
+     parallel and merge, so small towns are actually findable. */
+  var variants=[base,stripped,toSC(base),toSC(stripped)];
+  if(/[一-鿿぀-ヿ]/.test(base)){
+   variants.push(stripped+"市",stripped+"鎮",toSC(stripped)+"市",toSC(stripped)+"镇")}
+  if(base.indexOf("台")>=0)variants.push(base.replace(/台/g,"臺"));
+  if(base.indexOf("臺")>=0)variants.push(base.replace(/臺/g,"台"));
+  var seen={},queries=[];
+  variants.forEach(function(v){if(v&&!seen[v]){seen[v]=1;queries.push(v)}});
+  queries=queries.slice(0,6);
+  var jobs=queries.map(function(v){return{term:v,lang:lang}});
+  /* a CJK query in the ja/en UI still needs the zh index for TW/CN towns */
+  if(lang!=="zh"&&/[一-鿿]/.test(base))jobs.push({term:stripped,lang:"zh"});
+  function cleanAdmin(a){
+   a=String(a||"");
+   if(a.indexOf(" or ")>=0)a=a.split(" or ")[S.lang==="cn"?1:0]||a;
+   return a}
+  function toPlace(r){
+   var admins=[];
+   [r.admin3,r.admin2,r.admin1].forEach(function(a){
+    a=cleanAdmin(a);
+    if(!a||a===r.name||a===r.country)return;
+    if(normSearch(stripPlaceSuffix(a))===normSearch(stripPlaceSuffix(r.name)))return;
+    if(admins.indexOf(a)<0)admins.push(a)});
+   admins=admins.filter(function(a,i){
+    return!(i>0&&/(省|Province)$/.test(a))}).slice(0,2);
+   var place={name:r.name,admin:admins.join(" · "),country:r.country||"",
+    lat:r.latitude,lon:r.longitude,tz:r.timezone||"",geoId:r.id||null,located:false};
+   if(S.lang==="cn"){place.name=toSC(place.name);place.admin=toSC(place.admin);
+    place.country=toSC(place.country)}
+   else if(S.lang==="zh"){place.name=toTC(place.name);place.admin=toTC(place.admin);
+    place.country=toTC(place.country)}
+   var feat={PPLC:30,PPLA:26,PPLA2:22,PPLA3:18,PPLA4:14,PPL:10,PPLX:6,
+    ADM1:12,ADM2:10,ADM3:8,ADM4:6}[r.feature_code]||0;
+   place._score=wxScoreName(r.name,base)+feat
+    +(r.population?Math.min(15,Math.log10(r.population+1)*2):0);
+   return place}
+  return Promise.all(jobs.map(function(job){
+   return fetchJSON("https://geocoding-api.open-meteo.com/v1/search?name="
+    +encodeURIComponent(job.term)+"&count=10&language="+job.lang+"&format=json",12000)
+    .then(function(j){return(j&&j.results)||[]},function(){return null})}))
+  .then(function(lists){
+   if(lists.every(function(l){return l===null}))throw new Error("geocoding unreachable");
+   var byId={},out=[];
+   lists.forEach(function(list){(list||[]).forEach(function(r){
+    if(!r||!/^(PPL|ADM)/.test(r.feature_code||""))return;
+    if(byId[r.id])return;byId[r.id]=1;out.push(toPlace(r))})});
+   out.sort(function(a,b){return b._score-a._score});
+   return out.slice(0,14)})}
+ var searchSeq=0,searchTimer=null,composing=false;
+ function doSearch(){var name=q.value.trim(),seq=++searchSeq;
   if(!name){showResults(wxPopular(),t("wxPopular"));return}
   var local=wxPresetSearch(name);
   results.hidden=false;
-  results.innerHTML='<div class="muted">'+esc(t("wxSearching"))+"</div>";
+  if(local.length)showResults(local,t("wxSearching"));
+  else results.innerHTML='<div class="muted">'+esc(t("wxSearching"))+"</div>";
   apiSearch(name).then(function(remote){
-   var merged=local.concat(remote.filter(function(p){
-    return!local.some(function(l){return Math.abs(l.lat-p.lat)<0.15&&Math.abs(l.lon-p.lon)<0.15})})).slice(0,10);
-   if(!merged.length){results.innerHTML='<div class="card">'+esc(t("wxNoResults"))+"</div>";return}
+   if(seq!==searchSeq)return;
+   var merged=local.slice();
+   remote.forEach(function(p){
+    var dup=merged.some(function(l){
+     return Math.abs(l.lat-p.lat)<0.03&&Math.abs(l.lon-p.lon)<0.03});
+    if(!dup)merged.push(p)});
+   merged.sort(function(a,b){return(b._score||0)-(a._score||0)});
+   merged=merged.slice(0,12);
+   if(!merged.length){
+    results.innerHTML='<div class="card">'+esc(t("wxNoResults"))+"</div>";return}
    showResults(merged,"")})
   .catch(function(){
+   if(seq!==searchSeq)return;
    if(local.length){showResults(local,"");return}
    results.innerHTML='<div class="card">⚠ '+esc(t("wxSearchFail"))
     +'<div class="muted" style="margin-top:6px">'+esc(t("wxNetHint"))+"</div></div>"})}
@@ -2853,31 +2961,429 @@ APPFN.weather=function(body){
    function(){reset();toast(t("wxGeoFail"))},
    {timeout:12000,maximumAge:600000})}
  body.querySelector(".wx-search").addEventListener("click",doSearch);
- q.addEventListener("keydown",function(e){if(e.key==="Enter")doSearch()});
+ q.addEventListener("compositionstart",function(){composing=true});
+ q.addEventListener("compositionend",function(){composing=false;doSearch()});
+ q.addEventListener("input",function(){
+  if(composing)return;
+  clearTimeout(searchTimer);
+  var v=q.value.trim();
+  if(!v){searchSeq++;results.hidden=true;return}
+  if(v.length<2&&!/^[\u4e00-\u9fff\u3040-\u30ff]$/.test(v))return;
+  searchTimer=setTimeout(doSearch,320)});
+ q.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();clearTimeout(searchTimer);doSearch()}
+  if(e.key==="Escape"){q.value="";searchSeq++;results.hidden=true}});
  body.querySelector(".wx-locate").addEventListener("click",doLocate);
  renderChips();load(false)};
-/* ---- world clock 41 cities ---- */
-var CITIES=[["台北","台北","Taipei","Asia/Taipei"],["東京","東京","Tokyo","Asia/Tokyo"],["大阪","大阪","Osaka","Asia/Tokyo"],["首爾","ソウル","Seoul","Asia/Seoul"],["北京","北京","Beijing","Asia/Shanghai"],["上海","上海","Shanghai","Asia/Shanghai"],["香港","香港","Hong Kong","Asia/Hong_Kong"],["新加坡","シンガポール","Singapore","Asia/Singapore"],["曼谷","バンコク","Bangkok","Asia/Bangkok"],["雅加達","ジャカルタ","Jakarta","Asia/Jakarta"],["馬尼拉","マニラ","Manila","Asia/Manila"],["河內","ハノイ","Hanoi","Asia/Ho_Chi_Minh"],["吉隆坡","クアラルンプール","Kuala Lumpur","Asia/Kuala_Lumpur"],["新德里","ニューデリー","New Delhi","Asia/Kolkata"],["孟買","ムンバイ","Mumbai","Asia/Kolkata"],["杜拜","ドバイ","Dubai","Asia/Dubai"],["伊斯坦堡","イスタンブール","Istanbul","Europe/Istanbul"],["莫斯科","モスクワ","Moscow","Europe/Moscow"],["倫敦","ロンドン","London","Europe/London"],["巴黎","パリ","Paris","Europe/Paris"],["柏林","ベルリン","Berlin","Europe/Berlin"],["羅馬","ローマ","Rome","Europe/Rome"],["馬德里","マドリード","Madrid","Europe/Madrid"],["阿姆斯特丹","アムステルダム","Amsterdam","Europe/Amsterdam"],["斯德哥爾摩","ストックホルム","Stockholm","Europe/Stockholm"],["紐約","ニューヨーク","New York","America/New_York"],["芝加哥","シカゴ","Chicago","America/Chicago"],["丹佛","デンバー","Denver","America/Denver"],["洛杉磯","ロサンゼルス","Los Angeles","America/Los_Angeles"],["舊金山","サンフランシスコ","San Francisco","America/Los_Angeles"],["溫哥華","バンクーバー","Vancouver","America/Vancouver"],["多倫多","トロント","Toronto","America/Toronto"],["墨西哥城","メキシコシティ","Mexico City","America/Mexico_City"],["聖保羅","サンパウロ","São Paulo","America/Sao_Paulo"],["布宜諾斯艾利斯","ブエノスアイレス","Buenos Aires","America/Argentina/Buenos_Aires"],["開羅","カイロ","Cairo","Africa/Cairo"],["約翰尼斯堡","ヨハネスブルク","Johannesburg","Africa/Johannesburg"],["雪梨","シドニー","Sydney","Australia/Sydney"],["墨爾本","メルボルン","Melbourne","Australia/Melbourne"],["奧克蘭","オークランド","Auckland","Pacific/Auckland"],["檀香山","ホノルル","Honolulu","Pacific/Honolulu"]];
+/* ---- clock: analog local time + searchable world list ----
+   CITIES: [zh, ja, en, timeZone, countryKey]. The first block keeps the
+   original order; extra Taiwan / China / world cities follow so search
+   can find small cities too (favorites pin to the top). */
+var COUNTRIES={
+tw:["台灣","台湾","Taiwan"],jp:["日本","日本","Japan"],kr:["韓國","韓国","South Korea"],
+china:["中國","中国","China"],hk:["香港","香港","Hong Kong"],mo:["澳門","マカオ","Macau"],
+sg:["新加坡","シンガポール","Singapore"],th:["泰國","タイ","Thailand"],id:["印尼","インドネシア","Indonesia"],
+ph:["菲律賓","フィリピン","Philippines"],vn:["越南","ベトナム","Vietnam"],my:["馬來西亞","マレーシア","Malaysia"],
+mm:["緬甸","ミャンマー","Myanmar"],kh:["柬埔寨","カンボジア","Cambodia"],la:["寮國","ラオス","Laos"],
+bn:["汶萊","ブルネイ","Brunei"],india:["印度","インド","India"],bd:["孟加拉","バングラデシュ","Bangladesh"],
+np:["尼泊爾","ネパール","Nepal"],lk:["斯里蘭卡","スリランカ","Sri Lanka"],pk:["巴基斯坦","パキスタン","Pakistan"],
+af:["阿富汗","アフガニスタン","Afghanistan"],kz:["哈薩克","カザフスタン","Kazakhstan"],
+uz:["烏茲別克","ウズベキスタン","Uzbekistan"],ir:["伊朗","イラン","Iran"],iq:["伊拉克","イラク","Iraq"],
+sa:["沙烏地阿拉伯","サウジアラビア","Saudi Arabia"],qa:["卡達","カタール","Qatar"],
+ae:["阿聯酋","アラブ首長国連邦","UAE"],il:["以色列","イスラエル","Israel"],jo:["約旦","ヨルダン","Jordan"],
+lb:["黎巴嫩","レバノン","Lebanon"],kw:["科威特","クウェート","Kuwait"],om:["阿曼","オマーン","Oman"],
+tr:["土耳其","トルコ","Türkiye"],ru:["俄羅斯","ロシア","Russia"],gb:["英國","イギリス","United Kingdom"],
+fr:["法國","フランス","France"],de:["德國","ドイツ","Germany"],it:["義大利","イタリア","Italy"],
+es:["西班牙","スペイン","Spain"],nl:["荷蘭","オランダ","Netherlands"],se:["瑞典","スウェーデン","Sweden"],
+at:["奧地利","オーストリア","Austria"],cz:["捷克","チェコ","Czechia"],pl:["波蘭","ポーランド","Poland"],
+hu:["匈牙利","ハンガリー","Hungary"],gr:["希臘","ギリシャ","Greece"],pt:["葡萄牙","ポルトガル","Portugal"],
+ie:["愛爾蘭","アイルランド","Ireland"],dk:["丹麥","デンマーク","Denmark"],no:["挪威","ノルウェー","Norway"],
+fi:["芬蘭","フィンランド","Finland"],ch:["瑞士","スイス","Switzerland"],be:["比利時","ベルギー","Belgium"],
+is:["冰島","アイスランド","Iceland"],ua:["烏克蘭","ウクライナ","Ukraine"],by:["白俄羅斯","ベラルーシ","Belarus"],
+bg:["保加利亞","ブルガリア","Bulgaria"],ro:["羅馬尼亞","ルーマニア","Romania"],
+hr:["克羅埃西亞","クロアチア","Croatia"],si:["斯洛維尼亞","スロベニア","Slovenia"],
+sk:["斯洛伐克","スロバキア","Slovakia"],ee:["愛沙尼亞","エストニア","Estonia"],
+lv:["拉脫維亞","ラトビア","Latvia"],lt:["立陶宛","リトアニア","Lithuania"],
+eg:["埃及","エジプト","Egypt"],za:["南非","南アフリカ","South Africa"],ng:["奈及利亞","ナイジェリア","Nigeria"],
+ke:["肯亞","ケニア","Kenya"],et:["衣索比亞","エチオピア","Ethiopia"],ma:["摩洛哥","モロッコ","Morocco"],
+dz:["阿爾及利亞","アルジェリア","Algeria"],tn:["突尼西亞","チュニジア","Tunisia"],
+gh:["迦納","ガーナ","Ghana"],sn:["塞內加爾","セネガル","Senegal"],rw:["盧安達","ルワンダ","Rwanda"],
+tz:["坦尚尼亞","タンザニア","Tanzania"],zw:["辛巴威","ジンバブエ","Zimbabwe"],
+ao:["安哥拉","アンゴラ","Angola"],cd:["剛果民主共和國","コンゴ民主共和国","DR Congo"],
+sd:["蘇丹","スーダン","Sudan"],ly:["利比亞","リビア","Libya"],
+us:["美國","アメリカ","United States"],ca:["加拿大","カナダ","Canada"],mx:["墨西哥","メキシコ","Mexico"],
+br:["巴西","ブラジル","Brazil"],ar:["阿根廷","アルゼンチン","Argentina"],cu:["古巴","キューバ","Cuba"],
+pa:["巴拿馬","パナマ","Panama"],co:["哥倫比亞","コロンビア","Colombia"],pe:["秘魯","ペルー","Peru"],
+cl:["智利","チリ","Chile"],uy:["烏拉圭","ウルグアイ","Uruguay"],py:["巴拉圭","パラグアイ","Paraguay"],
+bo:["玻利維亞","ボリビア","Bolivia"],ec:["厄瓜多","エクアドル","Ecuador"],
+ve:["委內瑞拉","ベネズエラ","Venezuela"],au:["澳洲","オーストラリア","Australia"],
+nz:["紐西蘭","ニュージーランド","New Zealand"],fj:["斐濟","フィジー","Fiji"],
+gu:["關島","グアム","Guam"],pf:["法屬玻里尼西亞","フランス領ポリネシア","French Polynesia"],
+nc:["新喀里多尼亞","ニューカレドニア","New Caledonia"]};
+var CITIES=[
+["台北","台北","Taipei","Asia/Taipei","tw"],["東京","東京","Tokyo","Asia/Tokyo","jp"],
+["大阪","大阪","Osaka","Asia/Tokyo","jp"],["首爾","ソウル","Seoul","Asia/Seoul","kr"],
+["北京","北京","Beijing","Asia/Shanghai","china"],["上海","上海","Shanghai","Asia/Shanghai","china"],
+["香港","香港","Hong Kong","Asia/Hong_Kong","hk"],["新加坡","シンガポール","Singapore","Asia/Singapore","sg"],
+["曼谷","バンコク","Bangkok","Asia/Bangkok","th"],["雅加達","ジャカルタ","Jakarta","Asia/Jakarta","id"],
+["馬尼拉","マニラ","Manila","Asia/Manila","ph"],["河內","ハノイ","Hanoi","Asia/Ho_Chi_Minh","vn"],
+["吉隆坡","クアラルンプール","Kuala Lumpur","Asia/Kuala_Lumpur","my"],
+["新德里","ニューデリー","New Delhi","Asia/Kolkata","india"],["孟買","ムンバイ","Mumbai","Asia/Kolkata","india"],
+["杜拜","ドバイ","Dubai","Asia/Dubai","ae"],["伊斯坦堡","イスタンブール","Istanbul","Europe/Istanbul","tr"],
+["莫斯科","モスクワ","Moscow","Europe/Moscow","ru"],["倫敦","ロンドン","London","Europe/London","gb"],
+["巴黎","パリ","Paris","Europe/Paris","fr"],["柏林","ベルリン","Berlin","Europe/Berlin","de"],
+["羅馬","ローマ","Rome","Europe/Rome","it"],["馬德里","マドリード","Madrid","Europe/Madrid","es"],
+["阿姆斯特丹","アムステルダム","Amsterdam","Europe/Amsterdam","nl"],
+["斯德哥爾摩","ストックホルム","Stockholm","Europe/Stockholm","se"],
+["紐約","ニューヨーク","New York","America/New_York","us"],["芝加哥","シカゴ","Chicago","America/Chicago","us"],
+["丹佛","デンバー","Denver","America/Denver","us"],["洛杉磯","ロサンゼルス","Los Angeles","America/Los_Angeles","us"],
+["舊金山","サンフランシスコ","San Francisco","America/Los_Angeles","us"],
+["溫哥華","バンクーバー","Vancouver","America/Vancouver","ca"],["多倫多","トロント","Toronto","America/Toronto","ca"],
+["墨西哥城","メキシコシティ","Mexico City","America/Mexico_City","mx"],
+["聖保羅","サンパウロ","São Paulo","America/Sao_Paulo","br"],
+["布宜諾斯艾利斯","ブエノスアイレス","Buenos Aires","America/Argentina/Buenos_Aires","ar"],
+["開羅","カイロ","Cairo","Africa/Cairo","eg"],["約翰尼斯堡","ヨハネスブルク","Johannesburg","Africa/Johannesburg","za"],
+["雪梨","シドニー","Sydney","Australia/Sydney","au"],["墨爾本","メルボルン","Melbourne","Australia/Melbourne","au"],
+["奧克蘭","オークランド","Auckland","Pacific/Auckland","nz"],["檀香山","ホノルル","Honolulu","Pacific/Honolulu","us"],
+/* Taiwan: counties, cities and townships (all Asia/Taipei) */
+["新北","新北","New Taipei","Asia/Taipei","tw"],["板橋","板橋","Banqiao","Asia/Taipei","tw"],
+["三重","三重","Sanchong","Asia/Taipei","tw"],["中和","中和","Zhonghe","Asia/Taipei","tw"],
+["永和","永和","Yonghe","Asia/Taipei","tw"],["新店","新店","Xindian","Asia/Taipei","tw"],
+["土城","土城","Tucheng","Asia/Taipei","tw"],["蘆洲","蘆洲","Luzhou","Asia/Taipei","tw"],
+["汐止","汐止","Xizhi","Asia/Taipei","tw"],["樹林","樹林","Shulin","Asia/Taipei","tw"],
+["淡水","淡水","Tamsui","Asia/Taipei","tw"],["林口","林口","Linkou","Asia/Taipei","tw"],
+["三峽","三峡","Sanxia","Asia/Taipei","tw"],["鶯歌","鶯歌","Yingge","Asia/Taipei","tw"],
+["桃園","桃園","Taoyuan","Asia/Taipei","tw"],["中壢","中壢","Zhongli","Asia/Taipei","tw"],
+["平鎮","平鎮","Pingzhen","Asia/Taipei","tw"],["八德","八德","Bade","Asia/Taipei","tw"],
+["楊梅","楊梅","Yangmei","Asia/Taipei","tw"],["蘆竹","蘆竹","Luzhu","Asia/Taipei","tw"],
+["龜山","亀山","Guishan","Asia/Taipei","tw"],["大溪","大渓","Daxi","Asia/Taipei","tw"],
+["龍潭","龍潭","Longtan","Asia/Taipei","tw"],["新屋","新屋","Xinwu","Asia/Taipei","tw"],
+["觀音","観音","Guanyin","Asia/Taipei","tw"],["復興","復興","Fuxing","Asia/Taipei","tw"],
+["新竹","新竹","Hsinchu","Asia/Taipei","tw"],["竹北","竹北","Zhubei","Asia/Taipei","tw"],
+["竹東","竹東","Zhudong","Asia/Taipei","tw"],["苗栗","苗栗","Miaoli","Asia/Taipei","tw"],
+["頭份","頭份","Toufen","Asia/Taipei","tw"],["台中","台中","Taichung","Asia/Taipei","tw"],
+["豐原","豊原","Fengyuan","Asia/Taipei","tw"],["大里","大里","Dali","Asia/Taipei","tw"],
+["太平","太平","Taiping","Asia/Taipei","tw"],["清水","清水","Qingshui","Asia/Taipei","tw"],
+["沙鹿","沙鹿","Shalu","Asia/Taipei","tw"],["彰化","彰化","Changhua","Asia/Taipei","tw"],
+["員林","員林","Yuanlin","Asia/Taipei","tw"],["鹿港","鹿港","Lugang","Asia/Taipei","tw"],
+["南投","南投","Nantou","Asia/Taipei","tw"],["埔里","埔里","Puli","Asia/Taipei","tw"],
+["草屯","草屯","Caotun","Asia/Taipei","tw"],["雲林","雲林","Yunlin","Asia/Taipei","tw"],
+["斗六","斗六","Douliu","Asia/Taipei","tw"],["虎尾","虎尾","Huwei","Asia/Taipei","tw"],
+["嘉義","嘉義","Chiayi","Asia/Taipei","tw"],["朴子","朴子","Puzi","Asia/Taipei","tw"],
+["台南","台南","Tainan","Asia/Taipei","tw"],["新營","新営","Xinying","Asia/Taipei","tw"],
+["永康","永康","Yongkang","Asia/Taipei","tw"],["高雄","高雄","Kaohsiung","Asia/Taipei","tw"],
+["鳳山","鳳山","Fengshan","Asia/Taipei","tw"],["岡山","岡山","Gangshan","Asia/Taipei","tw"],
+["屏東","屏東","Pingtung","Asia/Taipei","tw"],["潮州","潮州","Chaozhou","Asia/Taipei","tw"],
+["東港","東港","Donggang","Asia/Taipei","tw"],["恆春","恒春","Hengchun","Asia/Taipei","tw"],
+["基隆","基隆","Keelung","Asia/Taipei","tw"],["宜蘭","宜蘭","Yilan","Asia/Taipei","tw"],
+["羅東","羅東","Luodong","Asia/Taipei","tw"],["蘇澳","蘇澳","Su'ao","Asia/Taipei","tw"],
+["花蓮","花蓮","Hualien","Asia/Taipei","tw"],["玉里","玉里","Yuli","Asia/Taipei","tw"],
+["台東","台東","Taitung","Asia/Taipei","tw"],["成功","成功","Chenggong","Asia/Taipei","tw"],
+["澎湖","澎湖","Penghu","Asia/Taipei","tw"],["金門","金門","Kinmen","Asia/Taipei","tw"],
+["馬祖","馬祖","Matsu","Asia/Taipei","tw"],
+/* China: provincial capitals and smaller cities (official time is UTC+8) */
+["廣州","広州","Guangzhou","Asia/Shanghai","china"],["深圳","深圳","Shenzhen","Asia/Shanghai","china"],
+["佛山","仏山","Foshan","Asia/Shanghai","china"],["東莞","東莞","Dongguan","Asia/Shanghai","china"],
+["成都","成都","Chengdu","Asia/Shanghai","china"],["重慶","重慶","Chongqing","Asia/Shanghai","china"],
+["杭州","杭州","Hangzhou","Asia/Shanghai","china"],["寧波","寧波","Ningbo","Asia/Shanghai","china"],
+["溫州","温州","Wenzhou","Asia/Shanghai","china"],["義烏","義烏","Yiwu","Asia/Shanghai","china"],
+["慈溪","慈渓","Cixi","Asia/Shanghai","china"],["武漢","武漢","Wuhan","Asia/Shanghai","china"],
+["西安","西安","Xi'an","Asia/Shanghai","china"],["南京","南京","Nanjing","Asia/Shanghai","china"],
+["天津","天津","Tianjin","Asia/Shanghai","china"],["蘇州","蘇州","Suzhou","Asia/Shanghai","china"],
+["無錫","無錫","Wuxi","Asia/Shanghai","china"],["昆山","崑山","Kunshan","Asia/Shanghai","china"],
+["長沙","長沙","Changsha","Asia/Shanghai","china"],["鄭州","鄭州","Zhengzhou","Asia/Shanghai","china"],
+["洛陽","洛陽","Luoyang","Asia/Shanghai","china"],["青島","青島","Qingdao","Asia/Shanghai","china"],
+["煙台","煙台","Yantai","Asia/Shanghai","china"],["濟南","済南","Jinan","Asia/Shanghai","china"],
+["大連","大連","Dalian","Asia/Shanghai","china"],["瀋陽","瀋陽","Shenyang","Asia/Shanghai","china"],
+["長春","長春","Changchun","Asia/Shanghai","china"],["哈爾濱","ハルビン","Harbin","Asia/Shanghai","china"],
+["石家莊","石家荘","Shijiazhuang","Asia/Shanghai","china"],["唐山","唐山","Tangshan","Asia/Shanghai","china"],
+["太原","太原","Taiyuan","Asia/Shanghai","china"],["合肥","合肥","Hefei","Asia/Shanghai","china"],
+["福州","福州","Fuzhou","Asia/Shanghai","china"],["廈門","廈門","Xiamen","Asia/Shanghai","china"],
+["泉州","泉州","Quanzhou","Asia/Shanghai","china"],["晉江","晋江","Jinjiang","Asia/Shanghai","china"],
+["石獅","石獅","Shishi","Asia/Shanghai","china"],["南昌","南昌","Nanchang","Asia/Shanghai","china"],
+["貴陽","貴陽","Guiyang","Asia/Shanghai","china"],["南寧","南寧","Nanning","Asia/Shanghai","china"],
+["昆明","昆明","Kunming","Asia/Shanghai","china"],["蘭州","蘭州","Lanzhou","Asia/Shanghai","china"],
+["海口","海口","Haikou","Asia/Shanghai","china"],["三亞","三亜","Sanya","Asia/Shanghai","china"],
+["烏魯木齊","ウルムチ","Ürümqi","Asia/Shanghai","china"],["拉薩","ラサ","Lhasa","Asia/Shanghai","china"],
+["銀川","銀川","Yinchuan","Asia/Shanghai","china"],["西寧","西寧","Xining","Asia/Shanghai","china"],
+["呼和浩特","フフホト","Hohhot","Asia/Shanghai","china"],["澳門","マカオ","Macau","Asia/Macau","mo"],
+/* Japan / Korea */
+["京都","京都","Kyoto","Asia/Tokyo","jp"],["名古屋","名古屋","Nagoya","Asia/Tokyo","jp"],
+["橫濱","横浜","Yokohama","Asia/Tokyo","jp"],["神戶","神戸","Kobe","Asia/Tokyo","jp"],
+["福岡","福岡","Fukuoka","Asia/Tokyo","jp"],["札幌","札幌","Sapporo","Asia/Tokyo","jp"],
+["仙台","仙台","Sendai","Asia/Tokyo","jp"],["廣島","広島","Hiroshima","Asia/Tokyo","jp"],
+["那霸","那覇","Naha","Asia/Tokyo","jp"],["八王子","八王子","Hachioji","Asia/Tokyo","jp"],
+["鎌倉","鎌倉","Kamakura","Asia/Tokyo","jp"],["小樽","小樽","Otaru","Asia/Tokyo","jp"],
+["釜山","釜山","Busan","Asia/Seoul","kr"],["仁川","仁川","Incheon","Asia/Seoul","kr"],
+["大邱","大邱","Daegu","Asia/Seoul","kr"],["濟州","済州","Jeju","Asia/Seoul","kr"],
+/* Southeast / South / Central Asia */
+["胡志明市","ホーチミン","Ho Chi Minh City","Asia/Ho_Chi_Minh","vn"],
+["峴港","ダナン","Da Nang","Asia/Ho_Chi_Minh","vn"],["清邁","チェンマイ","Chiang Mai","Asia/Bangkok","th"],
+["普吉","プーケット","Phuket","Asia/Bangkok","th"],["檳城","ペナン","Penang","Asia/Kuala_Lumpur","my"],
+["峇里島","バリ島","Bali","Asia/Makassar","id"],["泗水","スラバヤ","Surabaya","Asia/Jakarta","id"],
+["棉蘭","メダン","Medan","Asia/Jakarta","id"],["仰光","ヤンゴン","Yangon","Asia/Yangon","mm"],
+["金邊","プノンペン","Phnom Penh","Asia/Phnom_Penh","kh"],["永珍","ビエンチャン","Vientiane","Asia/Vientiane","la"],
+["汶萊","ブルネイ","Brunei","Asia/Brunei","bn"],
+["班加羅爾","ベンガルール","Bengaluru","Asia/Kolkata","india"],
+["清奈","チェンナイ","Chennai","Asia/Kolkata","india"],
+["海得拉巴","ハイデラバード","Hyderabad","Asia/Kolkata","india"],
+["加爾各答","コルカタ","Kolkata","Asia/Kolkata","india"],
+["達卡","ダッカ","Dhaka","Asia/Dhaka","bd"],["加德滿都","カトマンズ","Kathmandu","Asia/Kathmandu","np"],
+["可倫坡","コロンボ","Colombo","Asia/Colombo","lk"],["喀拉蚪","カラチ","Karachi","Asia/Karachi","pk"],
+["拉合爾","ラホール","Lahore","Asia/Karachi","pk"],["伊斯蘭馬巴德","イスラマバード","Islamabad","Asia/Karachi","pk"],
+["喀布爾","カブール","Kabul","Asia/Kabul","af"],["阿拉木圖","アルマトイ","Almaty","Asia/Almaty","kz"],
+["塔什干","タシケント","Tashkent","Asia/Tashkent","uz"],
+/* Middle East */
+["德黑蘭","テヘラン","Tehran","Asia/Tehran","ir"],["巴格達","バグダッド","Baghdad","Asia/Baghdad","iq"],
+["利雅德","リヤド","Riyadh","Asia/Riyadh","sa"],["多哈","ドーハ","Doha","Asia/Qatar","qa"],
+["阿布達比","アブダビ","Abu Dhabi","Asia/Dubai","ae"],["耶路撒冷","エルサレム","Jerusalem","Asia/Jerusalem","il"],
+["安曼","アンマン","Amman","Asia/Amman","jo"],["貝魯特","ベイルート","Beirut","Asia/Beirut","lb"],
+["科威特市","クウェート","Kuwait City","Asia/Kuwait","kw"],["馬斯喀特","マスカット","Muscat","Asia/Muscat","om"],
+/* Europe */
+["維也納","ウィーン","Vienna","Europe/Vienna","at"],["布拉格","プラハ","Prague","Europe/Prague","cz"],
+["華沙","ワルシャワ","Warsaw","Europe/Warsaw","pl"],["布達佩斯","ブダペスト","Budapest","Europe/Budapest","hu"],
+["雅典","アテネ","Athens","Europe/Athens","gr"],["里斯本","リスボン","Lisbon","Europe/Lisbon","pt"],
+["都柏林","ダブリン","Dublin","Europe/Dublin","ie"],["哥本哈根","コペンハーゲン","Copenhagen","Europe/Copenhagen","dk"],
+["奧斯陸","オスロ","Oslo","Europe/Oslo","no"],["赫爾辛基","ヘルシンキ","Helsinki","Europe/Helsinki","fi"],
+["蘇黎世","チューリッヒ","Zurich","Europe/Zurich","ch"],["布魯塞爾","ブリュッセル","Brussels","Europe/Brussels","be"],
+["慕尼黑","ミュンヘン","Munich","Europe/Berlin","de"],["漢堡","ハンブルク","Hamburg","Europe/Berlin","de"],
+["米蘭","ミラノ","Milan","Europe/Rome","it"],["威尼斯","ヴェネツィア","Venice","Europe/Rome","it"],
+["巴塞隆納","バルセロナ","Barcelona","Europe/Madrid","es"],["塞維亞","セビリア","Seville","Europe/Madrid","es"],
+["里昂","リヨン","Lyon","Europe/Paris","fr"],["愛丁堡","エディンバラ","Edinburgh","Europe/London","gb"],
+["雷克雅維克","レイキャビク","Reykjavik","Atlantic/Reykjavik","is"],
+["基輔","キーウ","Kyiv","Europe/Kyiv","ua"],["明斯克","ミンスク","Minsk","Europe/Minsk","by"],
+["聖彼得堡","サンクトペテルブルク","Saint Petersburg","Europe/Moscow","ru"],
+["海參崴","ウラジオストク","Vladivostok","Asia/Vladivostok","ru"],
+["伊爾庫次克","イルクーツク","Irkutsk","Asia/Irkutsk","ru"],
+["新西伯利亞","ノボシビルスク","Novosibirsk","Asia/Novosibirsk","ru"],
+["葉卡捷琳堡","エカテリンブルク","Yekaterinburg","Asia/Yekaterinburg","ru"],
+["索菲亞","ソフィア","Sofia","Europe/Sofia","bg"],["布加勒斯特","ブカレスト","Bucharest","Europe/Bucharest","ro"],
+["薩格勒布","ザグレブ","Zagreb","Europe/Zagreb","hr"],["盧布爾雅那","リュブリャナ","Ljubljana","Europe/Ljubljana","si"],
+["布拉提斯拉瓦","ブラチスラバ","Bratislava","Europe/Bratislava","sk"],
+["塔林","タリン","Tallinn","Europe/Tallinn","ee"],["里加","リガ","Riga","Europe/Riga","lv"],
+["維爾紐斯","ヴィリニュス","Vilnius","Europe/Vilnius","lt"],
+/* Africa */
+["拉各斯","ラゴス","Lagos","Africa/Lagos","ng"],["奈洛比","ナイロビ","Nairobi","Africa/Nairobi","ke"],
+["阿迪斯阿貝巴","アディスアベバ","Addis Ababa","Africa/Addis_Ababa","et"],
+["卡薩布蘭卡","カサブランカ","Casablanca","Africa/Casablanca","ma"],
+["阿爾及爾","アルジェ","Algiers","Africa/Algiers","dz"],["突尼斯","チュニス","Tunis","Africa/Tunis","tn"],
+["阿克拉","アクラ","Accra","Africa/Accra","gh"],["達卡爾","ダカール","Dakar","Africa/Dakar","sn"],
+["基加利","キガリ","Kigali","Africa/Kigali","rw"],
+["達累斯薩拉姆","ダルエスサラーム","Dar es Salaam","Africa/Dar_es_Salaam","tz"],
+["哈拉雷","ハラレ","Harare","Africa/Harare","zw"],["羅安達","ルアンダ","Luanda","Africa/Luanda","ao"],
+["金夏沙","キンシャサ","Kinshasa","Africa/Kinshasa","cd"],["喀土穆","ハルツーム","Khartoum","Africa/Khartoum","sd"],
+["的黎波里","トリポリ","Tripoli","Africa/Tripoli","ly"],
+/* Americas */
+["西雅圖","シアトル","Seattle","America/Los_Angeles","us"],["波士頓","ボストン","Boston","America/New_York","us"],
+["華盛頓","ワシントン","Washington","America/New_York","us"],["邁阿密","マイアミ","Miami","America/New_York","us"],
+["亞特蘭大","アトランタ","Atlanta","America/New_York","us"],["達拉斯","ダラス","Dallas","America/Chicago","us"],
+["休士頓","ヒューストン","Houston","America/Chicago","us"],["鳳凰城","フェニックス","Phoenix","America/Phoenix","us"],
+["拉斯維加斯","ラスベガス","Las Vegas","America/Los_Angeles","us"],
+["聖地牙哥","サンディエゴ","San Diego","America/Los_Angeles","us"],
+["安克拉治","アンカレッジ","Anchorage","America/Anchorage","us"],
+["蒙特婁","モントリオール","Montreal","America/Toronto","ca"],
+["卡加利","カルガリー","Calgary","America/Edmonton","ca"],
+["溫尼伯","ウィニペグ","Winnipeg","America/Winnipeg","ca"],
+["哈利法克斯","ハリファックス","Halifax","America/Halifax","ca"],
+["瓜達拉哈拉","グアダラハラ","Guadalajara","America/Mexico_City","mx"],
+["哈瓦那","ハバナ","Havana","America/Havana","cu"],["巴拿馬市","パナマ","Panama City","America/Panama","pa"],
+["波哥大","ボゴタ","Bogotá","America/Bogota","co"],["利馬","リマ","Lima","America/Lima","pe"],
+["聖地牙哥","サンティアゴ","Santiago","America/Santiago","cl"],
+["里約熱內盧","リオデジャネイロ","Rio de Janeiro","America/Sao_Paulo","br"],
+["蒙特維多","モンテビデオ","Montevideo","America/Montevideo","uy"],
+["亞松森","アスンシオン","Asunción","America/Asuncion","py"],
+["拉巴斯","ラパス","La Paz","America/La_Paz","bo"],["基多","キト","Quito","America/Guayaquil","ec"],
+["卡拉卡斯","カラカス","Caracas","America/Caracas","ve"],
+/* Oceania */
+["布里斯本","ブリスベン","Brisbane","Australia/Brisbane","au"],
+["珀斯","パース","Perth","Australia/Perth","au"],["阿得雷德","アデレード","Adelaide","Australia/Adelaide","au"],
+["坎培拉","キャンベラ","Canberra","Australia/Sydney","au"],
+["達爾文","ダーウィン","Darwin","Australia/Darwin","au"],["荷巴特","ホバート","Hobart","Australia/Hobart","au"],
+["威靈頓","ウェリントン","Wellington","Pacific/Auckland","nz"],
+["基督城","クライストチャーチ","Christchurch","Pacific/Auckland","nz"],
+["蘇瓦","スバ","Suva","Pacific/Fiji","fj"],["關島","グアム","Guam","Pacific/Guam","gu"],
+["大溪地","タヒチ","Tahiti","Pacific/Tahiti","pf"],["努美阿","ヌメア","Nouméa","Pacific/Noumea","nc"]];
 function cityName(c){return S.lang==="cn"?toSC(c[0]):c[S.lang==="ja"?1:S.lang==="en"?2:0]}
+function countryName(c){var a=COUNTRIES[c[4]]||["","",""];
+ return S.lang==="cn"?toSC(a[0]):a[S.lang==="ja"?1:S.lang==="en"?2:0]}
+function cityId(c){return c[0]+"|"+c[3]}
+function normalizeWorldFav(){
+ if(!Array.isArray(S.worldFav))S.worldFav=[];
+ var out=[];
+ S.worldFav.forEach(function(f){
+  if(typeof f!=="string")return;
+  if(f.indexOf("|")>=0){if(out.indexOf(f)<0)out.push(f);return}
+  /* older saves stored the time zone; star the first city in that zone */
+  for(var i=0;i<CITIES.length;i++)if(CITIES[i][3]===f){
+   var id=cityId(CITIES[i]);if(out.indexOf(id)<0)out.push(id);break}});
+ S.worldFav=out}
+function normSearch(s){return String(s||"").toLowerCase().replace(/臺/g,"台")
+ .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/[\s\-'’.·]/g,"")}
+function stripPlaceSuffix(q){
+ var m=q.match(/^(.{2,}?)(市|區|区|鄉|乡|鎮|镇|縣|县|郡|府|city|district|town)$/);
+ return m?m[1]:q}
+function isSubseq(needle,hay){var i=0;
+ for(var j=0;j<hay.length&&i<needle.length;j++)if(hay[j]===needle[i])i++;
+ return i===needle.length}
+function cityScore(c,rawQ){
+ var q=normSearch(rawQ),qs=normSearch(stripPlaceSuffix(String(rawQ||"").trim()));
+ if(!q)return 1;
+ var names=[c[0],toSC(c[0]),c[1],c[2],
+  (COUNTRIES[c[4]]||[])[0],toSC((COUNTRIES[c[4]]||[])[0]||""),
+  (COUNTRIES[c[4]]||[])[1],(COUNTRIES[c[4]]||[])[2]];
+ var best=0;
+ names.forEach(function(n,idx){
+  var h=normSearch(n);if(!h)return;
+  var country=idx>=4&&idx<8;
+  [q,qs].forEach(function(needle){
+   if(!needle)return;
+   var sc=0;
+   if(h===needle)sc=country?70:100;
+   else if(h.indexOf(needle)===0)sc=country?45:80;
+   else if(h.indexOf(needle)>=0)sc=country?30:60;
+   else if(needle.length>=3&&isSubseq(needle,h))sc=country?10:25;
+   if(sc>best)best=sc})});
+ return best}
+var tzFmtCache={};
+function tzFmt(tz,kind){
+ var key=tz+"|"+kind+"|"+locale();
+ if(!tzFmtCache[key]){
+  var opt=kind==="time"?{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZone:tz}
+   :kind==="date"?{month:"numeric",day:"numeric",weekday:"short",timeZone:tz}
+   :{year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23",timeZone:tz};
+  tzFmtCache[key]=new Intl.DateTimeFormat(locale(),opt)}
+ return tzFmtCache[key]}
+function tzParts(tz,date){
+ var o={};tzFmt(tz,"parts").formatToParts(date).forEach(function(p){o[p.type]=+p.value});
+ if(o.hour===24)o.hour=0;return o}
+function tzOffsetMin(tz,date){
+ var p=tzParts(tz,date);
+ var asUTC=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,date.getSeconds());
+ return Math.round((asUTC-date.getTime())/60000)}
+function diffLabel(diffMin,ref){
+ if(diffMin===0)return t("clockSame").replace("{ref}",ref);
+ var a=Math.abs(diffMin),h=Math.floor(a/60),m=a%60,key;
+ if(h&&m)key=diffMin>0?"clockAheadHM":"clockBehindHM";
+ else if(h)key=diffMin>0?"clockAheadH":"clockBehindH";
+ else key=diffMin>0?"clockAheadM":"clockBehindM";
+ return t(key).replace("{ref}",ref).replace("{n}",h||m)
+  .replace("{h}",h).replace("{m}",m)}
 APPFN.worldclock=function(body){
- body.innerHTML='<div class="wclock"></div>';var grid=body.querySelector(".wclock");
- if(!S.worldFav)S.worldFav=[];
- var sorted=CITIES.slice().sort(function(a,b){return (S.worldFav.indexOf(b[3])>=0?1:0)-(S.worldFav.indexOf(a[3])>=0?1:0)});
- sorted.forEach(function(c){var d=document.createElement("div");d.className="card";
-  d.style.cssText="width:100%;position:relative";
-  var fav=S.worldFav.indexOf(c[3])>=0;
-  d.innerHTML="<div><strong>"+esc(cityName(c))+'</strong></div><div class="t">--:--</div><div class="muted d"></div><button class="btn fav" title="'+esc(t("favorite"))+'" aria-label="'+esc(t("favorite"))+" "+esc(cityName(c))+'" style="position:absolute;top:6px;right:6px;padding:2px 9px;min-height:30px">'+(fav?"★":"☆")+"</button>";
-  d.dataset.tz=c[3];
-  d.querySelector(".fav").addEventListener("click",function(e){e.stopPropagation();
-   var i=S.worldFav.indexOf(c[3]);if(i>=0)S.worldFav.splice(i,1);else S.worldFav.push(c[3]);
-   save();mountApp("worldclock")});
-  d.addEventListener("click",function(){toast(cityName(c)+" · "+d.querySelector(".t").textContent+" · "+t("localTime"))});
-  grid.appendChild(d)});
- function tick(){var now=new Date(),loc=locale();
-  $$(".card",grid).forEach(function(el){var tz=el.dataset.tz;
-   el.querySelector(".t").textContent=now.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:tz});
-   el.querySelector(".d").textContent=now.toLocaleDateString(loc,{month:"numeric",day:"numeric",weekday:"short",timeZone:tz})})}
- tick();var iv=setInterval(tick,1000);onCleanup("worldclock",function(){clearInterval(iv)})};
+ normalizeWorldFav();
+ var ticks="";
+ for(var i=0;i<12;i++){
+  var a=i*30,big=i%3===0;
+  ticks+='<line x1="100" y1="'+(big?14:19)+'" x2="100" y2="'+(big?27:27)+
+   '" transform="rotate('+a+' 100 100)" stroke="#2c6ea8" stroke-width="'+(big?4.5:3)+
+   '" stroke-linecap="round"/>'}
+ body.innerHTML='<div class="clockapp">'
+  +'<div class="clock-hero">'
+  +'<svg class="clock-face" viewBox="0 0 200 200" role="img" aria-label="'+esc(t("clockLocal"))+'">'
+  +'<defs><radialGradient id="clockFaceG" cx="38%" cy="30%" r="85%">'
+  +'<stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e3f2fc"/>'
+  +'<stop offset="100%" stop-color="#b9dcf5"/></radialGradient></defs>'
+  +'<circle cx="100" cy="100" r="94" fill="url(#clockFaceG)" stroke="rgba(120,180,225,.65)" stroke-width="2"/>'
+  +'<ellipse cx="70" cy="48" rx="46" ry="22" fill="#fff" opacity=".55" transform="rotate(-24 70 48)"/>'
+  +ticks
+  +'<line class="ck-h" x1="100" y1="112" x2="100" y2="58" stroke="#14486e" stroke-width="7" stroke-linecap="round"/>'
+  +'<line class="ck-m" x1="100" y1="114" x2="100" y2="36" stroke="#1b7fc4" stroke-width="5" stroke-linecap="round"/>'
+  +'<line class="ck-s" x1="100" y1="120" x2="100" y2="30" stroke="#f07818" stroke-width="2.6" stroke-linecap="round"/>'
+  +'<circle cx="100" cy="100" r="6" fill="#14486e"/><circle cx="100" cy="100" r="2.6" fill="#fff"/>'
+  +'</svg>'
+  +'<div class="clock-digital"><span class="ck-hm">--:--</span><span class="sec">:<span class="ck-sec">--</span></span></div>'
+  +'<div class="clock-date"></div></div>'
+  +'<div class="clock-head"><h2>'+esc(t("clockWorld"))+'</h2>'
+  +'<span class="hint">'+esc(t("clockFavHint"))+'</span></div>'
+  +'<input class="inp clock-search" type="search" enterkeyhint="search" autocomplete="off" '
+  +'autocapitalize="off" spellcheck="false" placeholder="'+esc(t("clockSearchPh"))+'" '
+  +'aria-label="'+esc(t("clockSearchPh"))+'">'
+  +'<div class="clock-list" role="list"></div></div>';
+ var search=body.querySelector(".clock-search"),
+     list=body.querySelector(".clock-list"),
+     localTz="";try{localTz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ var refCity=null;
+ for(var r=0;r<CITIES.length;r++)if(CITIES[r][3]===localTz){refCity=CITIES[r];break}
+ var refName=refCity?cityName(refCity):t("clockLocalRef");
+ function isFav(c){return S.worldFav.indexOf(cityId(c))>=0}
+ function renderList(){
+  var q=search.value.trim();
+  var rows=CITIES.map(function(c,idx){return{c:c,idx:idx,score:cityScore(c,q),fav:isFav(c)}})
+   .filter(function(x){return x.score>0});
+  rows.sort(function(a,b){
+   if(q&&b.score!==a.score)return b.score-a.score;
+   if(a.fav!==b.fav)return a.fav?-1:1;
+   return a.idx-b.idx});
+  if(!rows.length){
+   list.innerHTML='<div class="clock-empty">'+esc(t("clockNoResults"))+"</div>";return}
+  list.innerHTML=rows.map(function(x){
+   var c=x.c;
+   return '<div class="clock-row" role="listitem" data-tz="'+esc(c[3])+'" data-id="'+esc(cityId(c))+'">'
+    +'<span class="dn" aria-hidden="true">☾</span>'
+    +'<div class="meta"><div class="city">'+esc(cityName(c))
+    +'<span class="ctry">'+esc(countryName(c))+'</span><span class="tod"></span></div>'
+    +'<div class="sub"></div></div>'
+    +'<div class="time">--:--:--</div>'
+    +'<button type="button" class="fav'+(x.fav?" on":"")+'" aria-pressed="'+x.fav+'" '
+    +'title="'+esc(t("favorite"))+'" aria-label="'+esc(t("favorite"))+" "+esc(cityName(c))+'">'
+    +(x.fav?"★":"☆")+"</button></div>"}).join("");
+  $$(".clock-row",list).forEach(function(row){
+   row.querySelector(".fav").addEventListener("click",function(e){
+    e.stopPropagation();
+    var id=row.dataset.id,i=S.worldFav.indexOf(id);
+    if(i>=0)S.worldFav.splice(i,1);else S.worldFav.push(id);
+    save();var st=body.scrollTop;renderList();body.scrollTop=st});
+   row.addEventListener("click",function(){
+    toast(row.querySelector(".city").textContent.trim()+" · "
+     +row.querySelector(".time").textContent)})});
+  tick(true)}
+ var lastRowSec=-1;
+ function setText(el,txt){if(el&&el.textContent!==txt)el.textContent=txt}
+ function tick(forceRows){
+  var now=new Date(),loc=locale();
+  var h=now.getHours()%12,m=now.getMinutes(),s=now.getSeconds()+now.getMilliseconds()/1000;
+  var setRot=function(sel,deg){var el=body.querySelector(sel);
+   if(el)el.setAttribute("transform","rotate("+deg+" 100 100)")};
+  setRot(".ck-h",(h+m/60)*30);setRot(".ck-m",(m+s/60)*6);setRot(".ck-s",s*6);
+  var pad=function(n){return(n<10?"0":"")+n};
+  setText(body.querySelector(".ck-hm"),pad(now.getHours())+":"+pad(m));
+  setText(body.querySelector(".ck-sec"),pad(now.getSeconds()));
+  setText(body.querySelector(".clock-date"),
+   now.toLocaleDateString(loc,{month:"long",day:"numeric",weekday:"long"})
+   +" · "+t("clockLocal"));
+  if(!forceRows&&now.getSeconds()===lastRowSec)return;
+  lastRowSec=now.getSeconds();
+  var localDay=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var localOff=-now.getTimezoneOffset();
+  var byTz={};
+  $$(".clock-row",list).forEach(function(row){
+   var tz=row.dataset.tz,info=byTz[tz];
+   if(!info){
+    var p;try{p=tzParts(tz,now)}catch(e){return}
+    var day=p.hour>=6&&p.hour<18;
+    var dayDiff=Math.round((Date.UTC(p.year,p.month-1,p.day)-localDay)/86400000);
+    var rel=dayDiff===0?t("today"):dayDiff===-1?t("clockYesterday")
+     :dayDiff===1?t("clockTomorrow"):"";
+    info=byTz[tz]={day:day,time:tzFmt(tz,"time").format(now),
+     tod:day?t("clockDay"):t("clockNight"),
+     sub:tzFmt(tz,"date").format(now)+(rel?" · "+rel:"")
+      +" · "+diffLabel(tzOffsetMin(tz,now)-localOff,refName)}}
+   var dn=row.querySelector(".dn");
+   setText(dn,info.day?"☀":"☾");
+   dn.style.color=info.day?"#f0a13a":"#e3ac2e";
+   setText(row.querySelector(".tod"),info.tod);
+   setText(row.querySelector(".time"),info.time);
+   setText(row.querySelector(".sub"),info.sub)})}
+ var composing=false;
+ search.addEventListener("compositionstart",function(){composing=true});
+ search.addEventListener("compositionend",function(){composing=false;renderList()});
+ search.addEventListener("input",function(){if(!composing)renderList()});
+ search.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();renderList()}
+  if(e.key==="Escape"){search.value="";renderList()}});
+ renderList();
+ var iv=setInterval(tick,250);
+ onCleanup("worldclock",function(){clearInterval(iv)})};
 /* ---- messenger ---- */
 APPFN.messenger=function(body){
  var contacts=[
@@ -3028,8 +3534,8 @@ function tapActivate(el,fn){
   fn()})}
 APPFN.settings=function(body){
  var html='<div class="pad"><h2 class="sec">'+esc(t("userNameLabel"))+'</h2>'
-  +'<div style="display:flex;align-items:center;gap:8px"><span class="orb" style="--c1:#b8f0c8;--c2:#1fae62;width:34px;height:34px;flex:0 0 auto;font-size:16px"><span class="glyph" id="setUserGlyph">'+esc(userName().charAt(0).toUpperCase())+'</span></span>'
-  +'<input class="inp" id="setUserName" type="text" maxlength="24" autocomplete="off" style="flex:1;min-width:0" placeholder="'+esc(t("userDefault"))+'" value="'+esc(typeof S.userName==="string"?S.userName:"")+'" aria-label="'+esc(t("userNameLabel"))+'"></div>'
+  +'<label for="setUserName" style="display:flex;align-items:center;gap:8px;cursor:text"><span class="orb" style="--c1:#b8f0c8;--c2:#1fae62;width:34px;height:34px;flex:0 0 auto;font-size:16px;pointer-events:none"><span class="glyph" id="setUserGlyph">'+esc(userName().charAt(0).toUpperCase())+'</span></span>'
+  +'<input class="inp" id="setUserName" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="flex:1;min-width:0;min-height:44px" placeholder="'+esc(t("userDefault"))+'" value="'+esc(typeof S.userName==="string"?S.userName:"")+'" aria-label="'+esc(t("userNameLabel"))+'"></label>'
   +'<div class="muted" style="margin:2px 0 4px;line-height:1.55">'+esc(t("userNameHint"))+'</div>'
   +'<h2 class="sec">'+esc(t("theme"))+' <span class="muted">('+esc(t("tapToSwitch"))+" · "+esc(t("themeSwitch"))+')</span></h2><div class="muted" style="margin-bottom:9px">'+esc(t("currentTheme"))+"：<strong>"+esc(themeById(S.theme).name)+'</strong></div><div class="themeGrid">';
  THEMES.forEach(function(th){html+='<button type="button" class="themeCard'+(th.id===S.theme?" on":"")+'" data-theme="'+th.id+'" aria-label="'+esc(th.name)+'" aria-pressed="'+(th.id===S.theme)+'"><div class="prev" style="background:'+th.prev+'"></div><span class="tname">'+esc(th.name)+"</span>"+(th.id===S.theme?'<span class="tcheck">✓</span>':"")+"</button>"});
@@ -3059,9 +3565,22 @@ APPFN.settings=function(body){
  html+='<h2 class="sec">'+esc(t("bsodEgg"))+'</h2><button class="btn" id="setCrash">☠ '+esc(t("bsodBtn"))+"</button></div>";
  body.innerHTML=html;
  var nameInp=body.querySelector("#setUserName");
- nameInp.addEventListener("input",function(){S.userName=nameInp.value.trim().slice(0,24);save();renderUser();
-  body.querySelector("#setUserGlyph").textContent=userName().charAt(0).toUpperCase()});
- nameInp.addEventListener("change",function(){toast(t("userNameLabel")+"："+userName()+" ✓")});
+ function syncUserName(){
+  S.userName=nameInp.value.slice(0,24);
+  save();flushSave();renderUser();
+  var g=body.querySelector("#setUserGlyph");
+  if(g)g.textContent=userName().charAt(0).toUpperCase()}
+ nameInp.addEventListener("input",syncUserName);
+ nameInp.addEventListener("compositionend",syncUserName);
+ nameInp.addEventListener("click",function(){
+  if(document.activeElement!==nameInp)nameInp.focus()});
+ nameInp.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();syncUserName();nameInp.blur();
+   toast(t("userNameLabel")+"："+userName()+" ✓")}});
+ nameInp.addEventListener("change",function(){
+  S.userName=nameInp.value.trim().slice(0,24);nameInp.value=S.userName;
+  save();flushSave();renderUser();
+  toast(t("userNameLabel")+"："+userName()+" ✓")});
  $$(".themeCard",body).forEach(function(b){tapActivate(b,function(){
   if(b.dataset.theme===S.theme){toast(t("currentTheme")+"："+themeById(S.theme).name+" ✓");return}
   switchTheme(b.dataset.theme)})});
