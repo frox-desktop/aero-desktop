@@ -243,6 +243,22 @@ body[data-theme="ubuntu"] .btn.primary{background:linear-gradient(180deg,#f07a45
 .muted{opacity:.65;font-size:12px}
 .card{background:rgba(255,255,255,.75);border:1px solid rgba(130,185,225,.5);border-radius:12px;padding:12px;box-shadow:0 3px 10px rgba(30,90,140,.12)}
 body[data-theme="win98"] .card{border-radius:0;background:#fff}
+/* weather: search + saved-city chips */
+.wx-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wx-tools .inp{flex:1 1 150px;min-width:0}
+.wx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wx-chip{display:inline-flex;align-items:center;gap:2px;border:1px solid rgba(90,150,195,.65);background:linear-gradient(180deg,#fff,#dceffc);border-radius:18px;padding:3px 4px 3px 12px;min-height:38px;color:#0d3a57;box-shadow:inset 0 1px 0 #fff}
+.wx-chip.on{background:linear-gradient(180deg,#7fd0f7,#1b8fd6);color:#fff;border-color:#0f6aa8;font-weight:700}
+.wx-chip .wx-go{background:none;border:none;color:inherit;padding:4px 2px;min-height:30px;font:inherit}
+.wx-chip .wx-x{background:rgba(255,255,255,.55);border:none;border-radius:50%;width:26px;height:26px;line-height:1;color:#7a2a2a;flex:0 0 26px}
+.wx-chip.on .wx-x{background:rgba(255,255,255,.35);color:#fff}
+.wx-results{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.wx-results[hidden]{display:none}
+.wx-result{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%}
+.wx-result .muted{white-space:nowrap}
+body[data-theme="win98"] .wx-chip{border-radius:0;background:#c0c0c0;border:2px outset #fff;box-shadow:none;color:#000}
+body[data-theme="win98"] .wx-chip.on{background:#000080;color:#fff}
+body[data-theme="win98"] .wx-chip .wx-x{border-radius:0;background:#c0c0c0;border:1px outset #fff;color:#000}
 /* taskbar */
 #taskbar{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:20;display:none;align-items:center;gap:6px;padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--task);backdrop-filter:blur(14px);color:var(--taskTx);box-shadow:0 -2px 14px rgba(0,20,45,.35)}
 #taskbar.on{display:flex}
@@ -1052,7 +1068,7 @@ h2.sec:first-child{margin-top:0}
 <script>
 "use strict";
 /* ================= i18n ================= */
-var LANGS=["zh","ja","en"];
+var LANGS=["zh","cn","ja","en"];
 var STR={
 zh:{start:"開始",login:"登入",welcome:"歡迎使用",shutdown:"關機",restart:"重新啟動",settings:"設定",theme:"系統主題",language:"語言",wallpaper:"桌布",volume:"音量",clickSound:"UI 點擊聲",bubbles:"泡泡雨",screensaver:"螢幕保護",addWidget:"新增小工具",powerOff:"已關機",powerHint:"按電源鈕開機",booting:"正在啟動…",loading:"載入個人設定…",offMsg:"正在關機…",restartMsg:"正在重新啟動…",ok:"確定",cancel:"取消",del:"刪除",rename:"改名",newFolder:"新增資料夾",newFile:"新增檔案",open:"開啟",back:"上一層",cut:"剪下",paste:"貼上",restore:"還原",empty:"這裡是空的",nameAsk:"請輸入名稱",delAsk:"確定要刪除嗎？",search:"搜尋或輸入網址",go:"前往",newTab:"新分頁",openNew:"在新分頁開啟",embedNote:"若頁面空白，代表該網站擋嵌入，請用右上按鈕在新分頁開啟。",weatherIn:"台北天氣",feels:"體感",humidity:"濕度",wind:"風速",refresh:"重新整理",weatherFail:"天氣載入失敗，請檢查網路後再試。",today:"今天",notePh:"在這裡寫筆記…",saved:"已儲存",download:"下載",clear:"清除",send:"傳送",typeMsg:"輸入訊息…",score:"分數",time:"時間",newGame:"新遊戲",flagMode:"插旗模式",win:"你贏了！",lose:"踩到地雷了！",launch:"發射",play:"播放",pause:"暫停",next:"下一首",prev:"上一首",newPost:"寫新文章",title:"標題",publish:"發布",rssFail:"此 RSS 來源被瀏覽器 CORS 政策擋下，無法直接讀取。可點下方連結在新分頁閱讀原文。",load:"載入",start2:"開始",done:"完成",feed:"餵食",petName:"小泡泡",addPhoto:"加入照片",setWall:"設為桌布",resetData:"清除所有存檔",resetAsk:"確定要清除全部存檔並重新開機嗎？",widgetClock:"時鐘",widgetWeather:"天氣",widgetCal:"日曆",widgetNote:"便利貼",widgetCpu:"系統監視",changeWall:"更換桌布",rightHint:"在桌面按右鍵（或長按）有更多選項",soundOn:"點擊聲：開",soundOff:"點擊聲：關",simNote:"模擬動畫",cpu:"處理器",ram:"記憶體",disk:"磁碟",about:"關於這台電腦",moveHint:"拖曳標題列移動視窗",popHint:"點泡泡得分！30 秒挑戰",gameOver:"時間到！",best:"最佳",uploadHint:"照片存在這台裝置的瀏覽器裡",dayNote:"這天的備註",save:"儲存",close:"關閉",minimize:"最小化",maximize:"最大化",prevMonth:"上個月",nextMonth:"下個月",brush:"筆刷",color:"顏色",size:"粗細",contacts:"聯絡人",online:"線上",typing:"輸入中…",dialing:"撥接中…",connected:"已連線！56K 的浪漫",scanning:"掃描中…",noVirus:"未發現病毒，系統健康",defragging:"重組中…",burning:"燒錄中…",converting:"轉檔中…",saverHint:"點一下回到桌面",langName:"繁體中文",themeSwitch:"切換系統會重新開機",widgetAdded:"小工具已新增，可拖曳移動",fileSaved:"檔案已儲存到檔案總管",recycleEmpty:"回收筒是空的",emptyRecycle:"清空回收筒",permanent:"永久刪除",originalLoc:"原位置",items:"個項目",free:"可用",used:"已用",localTime:"當地時間",searchPh:"搜尋程式…",allApps:"所有程式",quickTheme:"快速切換系統",quickLang:"語言",pinballHint:"← → 或點按鈕控制擋板，空白鍵發射",balls:"球數",aquariumHint:"點水面餵魚",solHint:"點牌選取，再點目的地移動；點兩下送到上方花色堆",stock:"牌堆"},
 ja:{start:"スタート",login:"ログイン",welcome:"ようこそ",shutdown:"シャットダウン",restart:"再起動",settings:"設定",theme:"システムテーマ",language:"言語",wallpaper:"壁紙",volume:"音量",clickSound:"UIクリック音",bubbles:"シャボン玉",screensaver:"スクリーンセーバー",addWidget:"ウィジェット追加",powerOff:"電源オフ",powerHint:"電源ボタンで起動",booting:"起動中…",loading:"個人設定を読み込み中…",offMsg:"シャットダウン中…",restartMsg:"再起動中…",ok:"OK",cancel:"キャンセル",del:"削除",rename:"名前変更",newFolder:"新規フォルダー",newFile:"新規ファイル",open:"開く",back:"上へ",cut:"切り取り",paste:"貼り付け",restore:"復元",empty:"空です",nameAsk:"名前を入力",delAsk:"削除しますか？",search:"検索またはURL入力",go:"移動",newTab:"新しいタブ",openNew:"新しいタブで開く",embedNote:"空白の場合は埋め込み禁止サイトです。右上のボタンで新しいタブで開いてください。",weatherIn:"台北の天気",feels:"体感",humidity:"湿度",wind:"風速",refresh:"更新",weatherFail:"天気の取得に失敗しました。",today:"今日",notePh:"メモを書く…",saved:"保存しました",download:"ダウンロード",clear:"クリア",send:"送信",typeMsg:"メッセージを入力…",score:"スコア",time:"時間",newGame:"新しいゲーム",flagMode:"旗モード",win:"勝ちました！",lose:"地雷です！",launch:"発射",play:"再生",pause:"一時停止",next:"次へ",prev:"前へ",newPost:"新規記事",title:"タイトル",publish:"投稿",rssFail:"このRSSはCORSポリシーでブロックされ直接読めません。下のリンクから原文を開いてください。",load:"読み込む",start2:"開始",done:"完了",feed:"エサをあげる",petName:"あわちゃん",addPhoto:"写真を追加",setWall:"壁紙に設定",resetData:"全データを消去",resetAsk:"全データを消去して再起動しますか？",widgetClock:"時計",widgetWeather:"天気",widgetCal:"カレンダー",widgetNote:"メモ",widgetCpu:"システム監視",changeWall:"壁紙を変更",rightHint:"デスクトップを右クリック（長押し）でメニュー",soundOn:"クリック音：オン",soundOff:"クリック音：オフ",simNote:"シミュレーション",cpu:"プロセッサ",ram:"メモリ",disk:"ディスク",about:"このPCについて",moveHint:"タイトルバーをドラッグして移動",popHint:"泡をタップして得点！30秒チャレンジ",gameOver:"時間切れ！",best:"ベスト",uploadHint:"写真はこの端末のブラウザに保存されます",dayNote:"この日のメモ",save:"保存",close:"閉じる",minimize:"最小化",maximize:"最大化",prevMonth:"前月",nextMonth:"翌月",brush:"ブラシ",color:"色",size:"太さ",contacts:"連絡先",online:"オンライン",typing:"入力中…",dialing:"ダイヤル中…",connected:"接続しました！56Kのロマン",scanning:"スキャン中…",noVirus:"ウイルスなし、健康です",defragging:"デフラグ中…",burning:"書き込み中…",converting:"変換中…",saverHint:"タップでデスクトップへ",langName:"日本語",themeSwitch:"システム切替で再起動します",widgetAdded:"ウィジェット追加、ドラッグで移動",fileSaved:"ファイルに保存しました",recycleEmpty:"ごみ箱は空です",emptyRecycle:"ごみ箱を空にする",permanent:"完全削除",originalLoc:"元の場所",items:"項目",free:"空き",used:"使用中",localTime:"現地時間",searchPh:"アプリ検索…",allApps:"すべてのアプリ",quickTheme:"システム切替",quickLang:"言語",pinballHint:"← → またはボタンでフリッパー、スペースで発射",balls:"ボール",aquariumHint:"水面をタップしてエサ",solHint:"カードを選んで移動先をタップ、ダブルタップで組札へ",stock:"山札"},
@@ -1091,6 +1107,35 @@ Object.assign(STR.zh,{userDefault:"使用者",userNameLabel:"使用者名稱",us
 Object.assign(STR.ja,{userDefault:"ユーザー",userNameLabel:"ユーザー名",userNameHint:"ログイン画面・スタートメニュー・Messenger に表示され、この端末のブラウザに保存されます。空欄で既定の名前になります。"});
 Object.assign(STR.en,{userDefault:"User",userNameLabel:"User name",userNameHint:"Shown on the login screen, Start menu and Messenger, saved in this device's browser. Leave blank for the default name."});
 Object.assign(STR.en,{dialOnline:"Dial-up connected",dialDuration:"Connected for",dialSpeedLabel:"Speed",dialData:"Transferred",dialOpen:"Open Dial-up",dialDisconnected:"Dial-up disconnected"});
+
+/* ---- weather / chrome strings (cn is derived below) ---- */
+Object.assign(STR.zh,{wxSearchPh:"搜尋城市（例：中壢、Tokyo、Paris）",wxSearch:"搜尋",wxSearching:"搜尋中…",wxPopular:"熱門城市",wxLocate:"目前位置",wxLocating:"定位中…",wxSaved:"收藏城市",wxRemovePlace:"移除這個城市",wxNoResults:"找不到這個城市，換個名稱試試。",wxSearchFail:"城市搜尋失敗，請檢查網路後再試。",wxGeoFail:"無法取得目前位置（可能未允許定位），可改用搜尋城市。",wxGeoUnsupported:"這台裝置不支援定位，可改用搜尋城市。",wxPlaceFull:"收藏已滿（12 個），先移除幾個再新增。",wxNetHint:"若你在中國大陸，Open-Meteo 可能無法連線；可稍後再試，或換個網路。",powerOn:"開機",selectLabel:"選擇",dialState:"撥接連線狀態"});
+Object.assign(STR.ja,{wxSearchPh:"都市を検索（例：東京、Paris）",wxSearch:"検索",wxSearching:"検索中…",wxPopular:"人気の都市",wxLocate:"現在地",wxLocating:"位置を取得中…",wxSaved:"保存した都市",wxRemovePlace:"この都市を削除",wxNoResults:"都市が見つかりません。別の名前で試してください。",wxSearchFail:"都市検索に失敗しました。接続を確認してください。",wxGeoFail:"現在地を取得できません（位置情報が許可されていない可能性）。都市検索をお試しください。",wxGeoUnsupported:"この端末は位置情報に対応していません。都市検索をお試しください。",wxPlaceFull:"保存できる都市は12件までです。先にいくつか削除してください。",wxNetHint:"Open-Meteo に接続できない地域では、時間をおいて再試行するか、別のネットワークをお試しください。",powerOn:"電源",selectLabel:"選択",dialState:"ダイヤルアップ接続状態"});
+Object.assign(STR.en,{wxSearchPh:"Search a city (e.g. Tokyo, Paris)",wxSearch:"Search",wxSearching:"Searching…",wxPopular:"Popular cities",wxLocate:"Current location",wxLocating:"Locating…",wxSaved:"Saved cities",wxRemovePlace:"Remove this city",wxNoResults:"No city found. Try another name.",wxSearchFail:"City search failed. Check your connection.",wxGeoFail:"Could not get your location (permission may be off). Try searching for a city.",wxGeoUnsupported:"This device does not support geolocation. Try searching for a city.",wxPlaceFull:"Saved cities are full (12). Remove a few first.",wxNetHint:"If you are in mainland China, Open-Meteo may be unreachable; try again later or switch networks.",powerOn:"Power",selectLabel:"Select",dialState:"Dial-up connection status"});
+/* ---- Simplified Chinese: derived from the Traditional strings with a
+   phrase table (mainland wording) + character map, so every UI string
+   added to STR.zh is simplified automatically. ---- */
+var SC_PHRASES=[["螢幕保護程式","屏幕保护程序"],["檔案總管","文件管理器"],["磁碟重組","磁盘碎片整理"],["使用者名稱","用户名"],["登入畫面","登录界面"],["開始選單","开始菜单"],["即時通訊","即时通讯"],["數據機","调制解调器"],["撥接上網","拨号上网"],["中斷連線","断开连接"],["連線速度","连接速度"],["系統監視","系统监控"],["新增資料夾","新建文件夹"],["新增小工具","添加小工具"],["加入照片","添加照片"],["加入書籤","添加书签"],["歷史紀錄","历史记录"],["重新整理","刷新"],["播放清單","播放列表"],["標題列","标题栏"],["電源鈕","电源按钮"],["小畫家","画图"],["踩地雷","扫雷"],["接龍","纸牌"],["彈珠台","弹球台"],["計算機","计算器"],["行事曆","日历"],["便利貼","便签"],["部落格","博客"],["回收筒","回收站"],["資料夾","文件夹"],["已新增","已添加"],["重組中","碎片整理中"],["裝置","设备"],["分頁","标签页"],["開啟","打开"],["載入","加载"],["傳送","发送"],["磁碟","磁盘"],["桌布","壁纸"],["螢幕","屏幕"],["記憶體","内存"],["滑鼠","鼠标"],["訊息","消息"],["影片","视频"],["軟體","软件"],["網路","网络"],["程式","程序"],["檔案","文件"],["預設","默认"],["匯出","导出"],["匯入","导入"],["搜尋","搜索"],["登入","登录"],["帳號","账号"],["使用者","用户"],["介面","界面"],["設定","设置"],["圖示","图标"],["視窗","窗口"],["選單","菜单"],["拖曳","拖动"],["相簿","相册"],["儲存","保存"],["剪下","剪切"],["貼上","粘贴"],["上一層","上一级"],["聯絡人","联系人"],["線上","在线"],["珍奶","珍珠奶茶"],["撥接","拨号"],["連線","连接"],["燒錄","刻录"],["轉檔","转换"],["掃毒","杀毒"],["記事本","记事本"],["記事","笔记"],["筆刷","画笔"],["點擊聲","点击音效"],["執行","运行"],["傢俱","家具"],["裝潢","装修"],["連結","链接"],["目前位置","当前位置"]];
+var SC_CHARS="並并來来們们倫伦側侧備备傳传儲储兩两刪删剛刚動动勝胜匯汇啟启單单嗎吗嗶哔嚇吓圖图執执報报場场夾夹奧奥寫写寵宠將将尋寻層层帳账幾几庫库張张彈弹當当複复憶忆懷怀戰战戲戏掃扫換换撥拨擇择擊击擋挡擔担據据擬拟擾扰敗败數数斷断於于曆历書书會会東东極极樂乐標标機机檔档檢检欄栏歡欢歷历氣气沒没準准溫温濕湿瀏浏為为無无燒烧爾尔牠它狀状獨独畫画發发監监確确碼码磯矶種种稱称筆笔籤签純纯細细終终組组結结絡络統统經经綠绿維维網网線线編编縮缩總总羅罗聖圣聯联聲声聽听腦脑與与舊旧華华蓋盖藍蓝蘭兰處处號号螢萤裝装裡里製制規规視视覽览觀观計计訊讯記记訝讶設设註注試试話话該该認认語语誤误說说請请諾诺證证護护讀读貓猫買买貼贴資资贏赢軟软載载輸输轉转辦办這这連连進进遊游過过達达遠远選选還还邊边鈕钮銀银錄录錯错鍵键鐘钟長长閉闭開开間间閱阅關关陣阵陰阴隱隐離离雲云電电霧雾靈灵靜静頁页項项預预顆颗題题顏颜類类顯显風风餵喂馬马驗验驚惊體体魚鱼點点龍龙個个別别問问後后愛爱態态漸渐現现產产見见頂顶區区縣县鄉乡镇镇臺台灣湾園园壢坜義义蓮莲門门廣广慶庆漢汉鄭郑蘇苏寧宁錫锡島岛瀋沈陽阳濱滨濟济廈厦貴贵烏乌魯鲁齊齐薩萨莊庄臨临濰潍煙烟許许駐驻峽峡鶴鹤廳厅樓楼牆墙紙纸詞词彙汇辭辞譯译輯辑鎖锁鑰钥冊册識识權权員员訪访週周農农節节賀贺滿满陸陆國国際际內内晉晋陝陕遼辽滬沪粵粤閩闽贛赣乾干麼么讓让應应覺觉適适務务業业質质價价錢钱費费戶户票票稅税運运盤盘觸触頻频鏡镜頭头禮礼謝谢對对幫帮親亲學学习习課课師师議议專专飯饭車车購购優优醫医藥药娛娱聞闻雜杂誌志環环約约貿贸論论藝艺術术創创賽赛軍军獎奖營营養养妝妆鳥鸟樹树嶼屿橋桥樑梁築筑輛辆駕驾駛驶飛飞輪轮郵邮遞递倉仓險险財财訴诉訟讼決决療疗診诊績绩畢毕漁渔銷销飲饮紡纺織织飾饰寶宝葉叶膚肤髮发廚厨衛卫寢寝燈灯積积飼饲窩窝籠笼潔洁殼壳攝摄腳脚閃闪響响麥麦競竞虛虚實实擴扩紗纱紋纹繡绣團团賣卖練练兒儿託托殯殡儀仪壽寿賠赔貸贷兌兑寬宽帶带樁桩廢废評评諮咨詢询審审係系勞劳聘聘調调爭争蘋苹佈布穩稳貨货訂订導导訓训輔辅掛挂鋼钢磚砖膠胶塗涂黏粘屬属鋁铝鏽锈銅铜鐵铁鉛铅劃划賃赁時时暫暂熱热紅红凍冻紐纽韓韩亞亚賓宾鏈链";
+var SC_MAP={};for(var _i=0;_i<SC_CHARS.length;_i+=2)SC_MAP[SC_CHARS[_i]]=SC_CHARS[_i+1];
+function toSC(s){s=String(s==null?"":s);
+ for(var i=0;i<SC_PHRASES.length;i++)s=s.split(SC_PHRASES[i][0]).join(SC_PHRASES[i][1]);
+ var out="";for(var j=0;j<s.length;j++)out+=SC_MAP[s[j]]||s[j];return out}
+STR.cn={};for(var _k in STR.zh)STR.cn[_k]=toSC(STR.zh[_k]);
+STR.cn.langName="简体中文";
+STR.cn.wxSearchPh="搜索城市（例：北京、上海、Tokyo）";
+STR.cn.wxNetHint="如果你在中国大陆，Open-Meteo 可能无法连接；可稍后再试，或换个网络。";
+STR.cn.embedNote="若页面空白，代表该网站禁止嵌入（在中国大陆，部分境外网站也可能无法打开），请用右上按钮在新标签页打开。";
+STR.cn.rssFail="此 RSS 来源被浏览器 CORS 策略拦截，无法直接读取（在中国大陆，部分境外来源也可能无法连接）。可点下方链接在新标签页阅读原文。";
+function maybeSC(s){return S.lang==="cn"?toSC(s):s}
+function locName(o){if(!o)return"";return o[S.lang]||(S.lang==="cn"?toSC(o.zh||""):(o.zh||""))}
+function locale(){return S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":S.lang==="cn"?"zh-CN":"zh-TW"}
+function detectLang(){var l=((navigator.language||"")+"").toLowerCase();
+ if(l.indexOf("ja")===0)return"ja";
+ if(l.indexOf("zh")===0)return/(^|[-_])(cn|sg|my|hans)([-_]|$)/.test(l)?"cn":"zh";
+ if(l.indexOf("en")===0)return"en";
+ return"en"}
+var WX_MAX=12;
 var APPS=[
 {id:"files",g:"▣",c:["#ffd76e","#e8a13a"],n:{zh:"檔案總管",ja:"ファイル",en:"Files"},desk:1},
 {id:"browser",g:"◎",c:["#6fd3f7","#1673b8"],n:{zh:"瀏覽器",ja:"ブラウザ",en:"Browser"},desk:1},
@@ -1147,7 +1192,16 @@ var WALLS=[
 /* ================= state ================= */
 var LSKEY="aeroDesktop.v1";
 function uid(){return Math.random().toString(36).slice(2,9)}
-function defaultFiles(){return [
+function defaultFiles(){if(detectLang()==="cn")return [
+{id:"root",name:"",type:"folder",parent:null},
+{id:"docs",name:"Documents",type:"folder",parent:"root"},
+{id:"pics",name:"Pictures",type:"folder",parent:"root"},
+{id:"mus",name:"Music",type:"folder",parent:"root"},
+{id:"f1",name:"欢迎.txt",type:"file",parent:"docs",content:"欢迎来到 Aero Desktop！\n\n这是可独立部署的静态网站版：文件、笔记、博客、小工具位置都存在这台设备的浏览器（localStorage）。\n换系统主题会重新开机；在桌面按右键有更多选项。"},
+{id:"f2",name:"待办.txt",type:"file",parent:"docs",content:"□ 听开机音效\n□ 戳气泡\n□ 玩扫雷\n□ 喂桌面宠物"},
+{id:"f3",name:"aero-mix.mp3",type:"file",parent:"mus",content:""},
+{id:"f4",name:"草原.jpg",type:"file",parent:"pics",content:""}
+];return [
 {id:"root",name:"",type:"folder",parent:null},
 {id:"docs",name:"Documents",type:"folder",parent:"root"},
 {id:"pics",name:"Pictures",type:"folder",parent:"root"},
@@ -1157,7 +1211,7 @@ function defaultFiles(){return [
 {id:"f3",name:"aero-mix.mp3",type:"file",parent:"mus",content:""},
 {id:"f4",name:"草原.jpg",type:"file",parent:"pics",content:""}
 ]}
-var S={theme:"aero",lang:"zh",wallpaper:null,volume:.8,clickSound:true,bubbles:true,pet:true,petKind:"sprite",
+var S={theme:"aero",lang:detectLang(),weather:null,wallpaper:null,volume:.8,clickSound:true,bubbles:true,pet:true,petKind:"sprite",
  widgets:[{id:uid(),type:"clock",x:null,y:16},{id:uid(),type:"weather",x:null,y:150}],
  files:defaultFiles(),notepad:"",blog:[],photos:[],calNotes:{},bestBubble:0,noteWidget:"",
  popped:0,playerSkin:"aero",dialSpeed:"56",dialCount:0,worldFav:[],bookmarks:[],calcHist:[],
@@ -1171,7 +1225,7 @@ if(typeof S.clickSound!=="boolean")S.clickSound=true;
 var WIDGET_MAX=24;
 var WIDGET_DEFS=[
  {type:"clock",glyph:"◷",c:["#8fe3ff","#1673b8"],desc:{zh:"現在時間與日期",ja:"現在の時刻と日付",en:"Current time and date"}},
- {type:"weather",glyph:"☀",c:["#ffe27a","#f07a45"],desc:{zh:"台北即時天氣",ja:"台北の天気",en:"Live Taipei weather"}},
+ {type:"weather",glyph:"☀",c:["#ffe27a","#f07a45"],desc:{zh:"各地即時天氣",ja:"各地の天気",en:"Live weather anywhere"}},
  {type:"calendar",glyph:"▦",c:["#ffb199","#e05252"],desc:{zh:"今天是幾號",ja:"今日の日付",en:"Today's date"}},
  {type:"note",glyph:"✎",c:["#fff3b8","#e8b93a"],desc:{zh:"每張各自寫、各自存",ja:"1枚ごとに保存",en:"Each note saves its own text"}},
  {type:"world",glyph:"◎",c:["#8fe3d8","#1a9e8f"],desc:{zh:"東京時間",ja:"東京の時刻",en:"Tokyo time"}},
@@ -1197,6 +1251,8 @@ function normalizeWidgets(){
   if(w.type==="photo")w.photoIdx=(typeof w.photoIdx==="number"&&isFinite(w.photoIdx))?Math.abs(Math.floor(w.photoIdx)):0});
 }
 normalizeWidgets();
+if(LANGS.indexOf(S.lang)<0)S.lang=detectLang();
+normalizeWeather();
 var saveTimer=null;
 function flushSave(){clearTimeout(saveTimer);saveTimer=null;try{localStorage.setItem(LSKEY,JSON.stringify(S))}catch(e){toast(t("storageFull"))}}
 function save(){clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,250)}
@@ -1208,7 +1264,7 @@ function renderUser(){var n=userName(),g=n.charAt(0).toUpperCase();
  var ln=$("#loginName"),lg=$("#loginGlyph"),sn=$("#startName"),sg=$("#startGlyph");
  if(ln)ln.textContent=n;if(lg)lg.textContent=g;if(sn)sn.textContent=n;if(sg)sg.textContent=g}
 function appById(id){for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)return APPS[i];return APPS[0]}
-function appName(id){if(S.theme==="aqua"){if(id==="files")return t("macFinder");if(id==="recycle")return t("macTrash");if(id==="settings")return t("macSysSettings").replace(/…$/,"")}return appById(id).n[S.lang]||appById(id).n.zh}
+function appName(id){if(S.theme==="aqua"){if(id==="files")return t("macFinder");if(id==="recycle")return t("macTrash");if(id==="settings")return t("macSysSettings").replace(/…$/,"")}return locName(appById(id).n)}
 function themeById(id){for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i];return THEMES[0]}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function $(s,r){return (r||document).querySelector(s)}
@@ -1400,8 +1456,8 @@ function renderBootScene(theme,msg){var sc=bootScene(theme),th=themeById(theme);
   ?'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="aqdrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".55" stop-color="#3fa9e0"/><stop offset="1" stop-color="#0d5f9e"/></linearGradient></defs><path d="M24 4c6 10 13 17.5 13 26a13 13 0 1 1-26 0c0-8.5 7-16 13-26z" fill="url(#aqdrop)"/><ellipse cx="18.5" cy="29" rx="4" ry="7" fill="#fff" opacity=".55" transform="rotate(-18 18.5 29)"/></svg>'
   :'<span class="glyph">◍</span>';
  $("#bootTitle").textContent="Aero Desktop";
- $("#bootSub").textContent=sc.sub?sc.sub[S.lang]||sc.sub.zh:th.name;
- $("#bootMsg").textContent=msg||(sc.msg?sc.msg[S.lang]||sc.msg.zh:t("booting"));
+ $("#bootSub").textContent=sc.sub?locName(sc.sub):th.name;
+ $("#bootMsg").textContent=msg||(sc.msg?locName(sc.msg):t("booting"));
  $("#bootFoot").textContent=sc.foot?t("bootFoot"):"";
  var ic=$("#bootIcons");ic.innerHTML="";
  sc.icons.forEach(function(id,i){var a=appById(id);if(!a)return;
@@ -1567,11 +1623,24 @@ $("#loginOff").addEventListener("click",function(){shutdown(false)});
 $("#powerBtn").addEventListener("click",function(){audio();boot(S.theme)});
 $("#loginLang").addEventListener("click",function(e){e.stopPropagation();openLoginMenu("lang",this)});
 $("#loginTheme").addEventListener("click",function(e){e.stopPropagation();openLoginMenu("theme",this)});
-function setLang(l){S.lang=l;document.documentElement.lang=l==="ja"?"ja":l==="en"?"en":"zh-Hant";save();
+function setLang(l){S.lang=l;document.documentElement.lang=l==="ja"?"ja":l==="en"?"en":l==="cn"?"zh-Hans":"zh-Hant";save();applyChromeLang();
  if(phase==="desktop")renderDesktop();renderStart();updateClock();refreshWidgetChrome();
  Object.keys(wins).forEach(function(id){var w=wins[id];w.el.querySelector(".tt").textContent=appName(id);mountApp(id)})}
+function applyChromeLang(){
+ var set=function(sel,txt){var el=$(sel);if(el){el.title=txt;el.setAttribute("aria-label",txt)}};
+ set("#volBtn",t("volume"));set("#macVol",t("volume"));
+ set("#rainBtn",t("bubbleRain"));set("#macRain",t("bubbleRain"));
+ set("#bellBtn",t("clickSound"));set("#macBell",t("clickSound"));
+ set("#clock",appName("calendar"));set("#macClock",appName("calendar"));
+ set("#powerBtn",t("powerOn"));
+ var wl=$("#widgetLib");if(wl)wl.setAttribute("aria-label",t("widgetLib"));
+ var we=$("#widgetEditBar");if(we)we.setAttribute("aria-label",t("editWidgets"));
+ var bt=$("#boot");if(bt)bt.setAttribute("aria-label",t("booting"));
+ $$("#boot [role=progressbar]").forEach(function(el){el.setAttribute("aria-label",t("booting"))});
+ var lm=$("#loginMenu");if(lm)lm.setAttribute("aria-label",t("selectLabel"));
+ var dp=$("#dialPop");if(dp)dp.setAttribute("aria-label",t("dialState"))}
 /* ================= desktop render ================= */
-function renderDesktop(){applyWallpaper();renderIcons();renderWidgets();renderStart();renderMacBar();renderTaskbar();updateClock();updateBell();updateDialTray();startBubbles();updatePet();renderSparkles();
+function renderDesktop(){applyChromeLang();applyWallpaper();renderIcons();renderWidgets();renderStart();renderMacBar();renderTaskbar();updateClock();updateBell();updateDialTray();startBubbles();updatePet();renderSparkles();
  $("#rainBtn").style.display=bubblesAllowed()?"":"none";$("#rainBtn").title=t("bubbleRain")}
 function renderSparkles(){var box=$("#sparkles");box.innerHTML="";
  if(!bubblesAllowed())return;
@@ -1638,7 +1707,7 @@ $("#volBtn").addEventListener("click",function(e){e.stopPropagation();closeDialP
  p.querySelector("#volMute").addEventListener("click",function(){
   var v=S.volume>0?0:.8;setVolume(v);r.value=v*100;$("#volVal").textContent=Math.round(v*100)+"%";toast(t("volume")+" "+Math.round(v*100)+"%")});
  p.querySelector("#volBell").addEventListener("click",function(){$("#bellBtn").click()})});
-function updateClock(){var d=new Date();var loc=S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":"zh-TW";
+function updateClock(){var d=new Date();var loc=locale();
  var hm=d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"});
  var md=d.toLocaleDateString(loc,{month:"numeric",day:"numeric",weekday:"short"});
  $("#clock").innerHTML=hm+"<br>"+md;
@@ -1785,7 +1854,7 @@ function addWidget(type){
  toast("▦ "+widgetTitle(type)+" · "+t("widgetAdded")+"（"+S.widgets.length+" / "+WIDGET_MAX+"）");
  return w}
 function widgetPreview(def){
- var d=new Date(),loc=S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":"zh-TW",inner="";
+ var d=new Date(),loc=locale(),inner="";
  if(def.type==="clock")inner='<span class="wp-big">'+esc(d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}))+"</span>";
  else if(def.type==="weather")inner='<span class="wp-big">☀</span>';
  else if(def.type==="calendar")inner='<span class="wp-big">'+d.getDate()+"</span>";
@@ -1809,7 +1878,7 @@ function renderWidgetLib(keepScroll){
    +' aria-label="'+esc(t("addWidget"))+"："+esc(widgetTitle(def.type))+'">'
    +widgetPreview(def)
    +'<span class="wlName">'+def.glyph+" "+esc(widgetTitle(def.type))+"</span>"
-   +'<span class="wlDesc">'+esc(def.desc[S.lang]||def.desc.zh)+"</span>"
+   +'<span class="wlDesc">'+esc(locName(def.desc))+"</span>"
    +'<span class="wlFoot"><span class="wlPlaced">'+esc(t("widgetPlaced"))+" × "+n+'</span>'
    +'<span class="wlAdd">'+esc(t("widgetAdd"))+"</span></span></button>"});
  html+='</div><div class="wlFootBar">'
@@ -1851,14 +1920,14 @@ function renderWidgets(){var box=$("#widgets");box.innerHTML="";
   el.style.zIndex=w.z||1;
   var body="";
   if(w.type==="clock")body='<div class="big wclock-time"></div><div class="sub wclock-date"></div>';
-  else if(w.type==="weather")body='<div class="big w-temp">--°</div><div class="sub w-desc">'+t("weatherIn")+"</div>";
+  else if(w.type==="weather")body='<div class="big w-temp">--°</div><div class="sub w-desc">'+esc(wxDisplayName(wxPlace()))+"</div>";
   else if(w.type==="calendar"){var d=new Date();body='<div class="big">'+d.getDate()+'</div><div class="sub wclock-date"></div>'}
   else if(w.type==="note")body='<textarea placeholder="'+esc(t("notePh"))+'" aria-label="'+esc(t("widgetNote"))+'">'+esc(w.text||"")+"</textarea>";
   else if(w.type==="cpu")body='<div class="sub">CPU <span class="cpuv">--</span>%</div><div class="meter"><i class="cpub"></i></div><div class="sub" style="margin-top:7px">RAM <span class="ramv">--</span>%</div><div class="meter"><i class="ramb"></i></div>';
   else if(w.type==="world")body='<div class="big w-world-time">--:--</div><div class="sub">東京 Tokyo · UTC+9</div>';
   else if(w.type==="music")body='<div class="sub w-music-name">♪ Aero Synth</div><div style="display:flex;gap:6px;margin-top:7px"><button class="btn w-music-pp" style="flex:1">▶</button><button class="btn w-music-nx" style="flex:1">⏭</button></div>';
   else if(w.type==="photo"){var pw=WALLS.filter(function(x){return x.img});var pi=(w.photoIdx||0)%pw.length;
-   body='<img class="w-photo" draggable="false" src="'+pw[pi].img+'" alt="" loading="lazy" decoding="async" style="width:100%;height:82px;object-fit:cover;border-radius:9px"><div class="sub" style="margin-top:5px">'+esc(pw[pi].n[S.lang]||pw[pi].n.zh)+' · '+esc(t("nextPhoto"))+" →</div>"}
+   body='<img class="w-photo" draggable="false" src="'+pw[pi].img+'" alt="" loading="lazy" decoding="async" style="width:100%;height:82px;object-fit:cover;border-radius:9px"><div class="sub" style="margin-top:5px">'+esc(locName(pw[pi].n))+' · '+esc(t("nextPhoto"))+" →</div>"}
   else if(w.type==="bubbles")body='<div class="big">🫧 <span class="pop-count">'+(S.popped||0)+'</span></div><div class="sub">'+esc(t("popped"))+"</div>";
   else if(w.type==="blog"){var lp=S.blog.length?S.blog[S.blog.length-1]:null;
    body=lp?'<div style="font-weight:700;line-height:1.35">'+esc(lp.title)+'</div><div class="sub" style="margin-top:4px">'+esc(t("latestPost"))+" · "+esc(new Date(lp.at).toLocaleDateString())+"</div>":'<div class="sub">'+esc(t("noPost"))+"</div>"}
@@ -1871,11 +1940,11 @@ function renderWidgets(){var box=$("#widgets");box.innerHTML="";
   var mpp=el.querySelector(".w-music-pp"),mnx=el.querySelector(".w-music-nx");
   if(mpp)mpp.addEventListener("click",function(e){e.stopPropagation();if(widgetEdit)return;
    if(musicState.playing){musicStop();mpp.textContent="▶"}else{musicPlay();mpp.textContent="⏸"}
-   var nm=el.querySelector(".w-music-name");if(nm)nm.textContent="♪ "+(TRACKS[musicState.track].name[S.lang]||TRACKS[musicState.track].name.zh)});
+   var nm=el.querySelector(".w-music-name");if(nm)nm.textContent="♪ "+(locName(TRACKS[musicState.track].name))});
   if(mnx)mnx.addEventListener("click",function(e){e.stopPropagation();if(widgetEdit)return;
    musicState.track=(musicState.track+1)%TRACKS.length;musicState.step=0;musicPlay();
    if(mpp)mpp.textContent="⏸";
-   var nm=el.querySelector(".w-music-name");if(nm)nm.textContent="♪ "+(TRACKS[musicState.track].name[S.lang]||TRACKS[musicState.track].name.zh)});
+   var nm=el.querySelector(".w-music-name");if(nm)nm.textContent="♪ "+(locName(TRACKS[musicState.track].name))});
   /* drag by the title (anywhere in edit mode); long-press enters edit mode.
      Pointer capture keeps touch drags glued to the finger, and the move
      only starts past a small threshold so taps still open the app. */
@@ -2290,6 +2359,7 @@ function updatePet(){var p=$("#pet");p.classList.toggle("on",!!S.pet&&phase==="d
  else clearInterval(petTimer)}
 var petPhrases={zh:["啵！","今天也要開心～","點我餵食","泡泡好舒服","一起玩吧！"],ja:["ぷくっ！","今日も楽しくね","タップでエサ","泡きもちいい","あそぼ！"],en:["Pop!","Have a bubbly day!","Tap to feed me","Bubbles feel nice","Let's play!"]};
 $("#pet").addEventListener("click",function(){feedPet()});
+petPhrases.cn=petPhrases.zh.map(toSC);
 function feedPet(){var say=$("#petSay"),arr=petPhrases[S.lang]||petPhrases.zh;
  say.textContent=arr[Math.floor(Math.random()*arr.length)];say.classList.add("on");
  var p=$("#pet"),r=p.getBoundingClientRect();burstAt(r.left+32,r.top+6,"♥ ✦ ♥");rippleAt(r.left+32,r.top+40);
@@ -2383,7 +2453,7 @@ APPFN.recycle=function(body){
  render()};
 /* ---- browser ---- */
 var BOOKMARKS=[
- {n:{zh:"維基百科",ja:"ウィキペディア",en:"Wikipedia"},u:function(){return "https://"+(S.lang==="ja"?"ja":S.lang==="en"?"en":"zh")+".wikipedia.org/wiki/Frutiger_Aero"}},
+ {n:{zh:"維基百科",ja:"ウィキペディア",en:"Wikipedia"},u:function(){return S.lang==="cn"?"https://zh.wikipedia.org/zh-cn/Frutiger_Aero":"https://"+(S.lang==="ja"?"ja":S.lang==="en"?"en":"zh")+".wikipedia.org/wiki/Frutiger_Aero"}},
  {n:{zh:"OpenStreetMap 地圖",ja:"OpenStreetMap 地図",en:"OpenStreetMap"},u:function(){return "https://www.openstreetmap.org/export/embed.html?bbox=121.4500%2C24.9600%2C121.6200%2C25.1000&layer=mapnik&marker=25.0330%2C121.5654"}},
  {n:{zh:"YouTube 影片",ja:"YouTube 動画",en:"YouTube"},u:function(){return "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ"}},
  {n:{zh:"Internet Archive",ja:"Internet Archive",en:"Internet Archive"},u:function(){return "https://archive.org/"}},
@@ -2392,12 +2462,12 @@ var BOOKMARKS=[
 ];
 APPFN.browser=function(body){
  body.style.display="flex";body.style.flexDirection="column";
- var tabs=[{title:BOOKMARKS[0].n[S.lang],url:BOOKMARKS[0].u()}],cur=0;
+ var tabs=[{title:locName(BOOKMARKS[0].n),url:BOOKMARKS[0].u()}],cur=0;
  body.innerHTML='<div class="tabs"></div><div class="addrbar"><input class="inp" placeholder="'+esc(t("search"))+'"><button class="btn primary go">'+esc(t("go"))+'</button><button class="btn ext">'+esc(t("openNew"))+' ↗</button></div><div class="bmarks"></div><div class="muted" style="padding:5px 10px;background:#fff8e6">'+esc(t("embedNote"))+'</div><div class="framebox" style="flex:1;min-height:0"></div>';
  var tabsEl=body.querySelector(".tabs"),addr=body.querySelector("input"),frameBox=body.querySelector(".framebox"),bm=body.querySelector(".bmarks");
  function renderBookmarks(){bm.innerHTML="";
-  BOOKMARKS.forEach(function(b){var btn=document.createElement("button");btn.textContent="★ "+(b.n[S.lang]||b.n.zh);
-   btn.addEventListener("click",function(){navigate(b.u(),b.n[S.lang]||b.n.zh)});bm.appendChild(btn)});
+  BOOKMARKS.forEach(function(b){var btn=document.createElement("button");btn.textContent="★ "+(locName(b.n));
+   btn.addEventListener("click",function(){navigate(b.u(),locName(b.n))});bm.appendChild(btn)});
   (S.bookmarks||[]).forEach(function(b,i){var btn=document.createElement("button");btn.textContent="☆ "+b.title;
    btn.title=b.url+" · "+t("del")+" ✕";
    btn.addEventListener("click",function(){navigate(b.url,b.title)});
@@ -2495,7 +2565,7 @@ APPFN.calendar=function(body){
    else if(S.calNotes[key]){delete S.calNotes[key];toast(t("noteDeleted"))}
    flushSave();render()})}
  function render(){now=new Date();
-  var loc=S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":"zh-TW";
+  var loc=locale();
   var first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),start=first.getDay();
   var title=first.toLocaleDateString(loc,{year:"numeric",month:"long"});
   var dows=[];for(var i=0;i<7;i++)dows.push(new Date(2024,0,7+i).toLocaleDateString(loc,{weekday:"short"}));
@@ -2535,7 +2605,7 @@ APPFN.calendar=function(body){
  render()};
 /* ---- photos ---- */
 APPFN.photos=function(body){
- function render(){var items=WALLS.filter(function(w){return w.img}).map(function(w){return{src:w.img,name:w.n[S.lang]||w.n.zh,wall:w.id}});
+ function render(){var items=WALLS.filter(function(w){return w.img}).map(function(w){return{src:w.img,name:locName(w.n),wall:w.id}});
   S.photos.forEach(function(p){items.push({src:p.src,name:p.name,custom:p.id})});
   body.innerHTML='<div class="toolbar"><label class="btn primary" style="display:inline-flex;align-items:center">＋ '+esc(t("addPhoto"))+'<input type="file" accept="image/*" hidden></label><span class="muted">'+esc(t("uploadHint"))+'</span></div><div class="photogrid"></div><div class="viewer"></div>';
   var grid=body.querySelector(".photogrid"),viewer=body.querySelector(".viewer");
@@ -2577,36 +2647,218 @@ APPFN.notepad=function(body){
   var a=document.createElement("a");a.download="note.txt";
   a.href=URL.createObjectURL(new Blob([ta.value],{type:"text/plain"}));a.click()});
  body.querySelector(".cl").addEventListener("click",function(){ta.value="";S.notepad="";save()})};
-/* ---- weather (Open-Meteo, Taipei) ---- */
-var weatherCache=null;
-function fetchWeather(force){if(weatherCache&&!force)return Promise.resolve(weatherCache);
- var url="https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTaipei&forecast_days=7";
- return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(j){weatherCache=j;return j})}
-function wmoText(code){var m={0:["晴","晴れ","Clear"],1:["大致晴朗","おおむね晴れ","Mostly clear"],2:["多雲","曇り時々晴れ","Partly cloudy"],3:["陰天","曇り","Overcast"],45:["霧","霧","Fog"],48:["霧","霧","Fog"],51:["毛毛雨","霧雨","Drizzle"],53:["毛毛雨","霧雨","Drizzle"],55:["毛毛雨","霧雨","Drizzle"],61:["小雨","小雨","Light rain"],63:["雨","雨","Rain"],65:["大雨","大雨","Heavy rain"],80:["陣雨","にわか雨","Showers"],81:["陣雨","にわか雨","Showers"],82:["大陣雨","激しいにわか雨","Violent showers"],95:["雷雨","雷雨","Thunderstorm"],96:["雷雨冰雹","雷雨・雹","Thunderstorm, hail"],99:["雷雨冰雹","雷雨・雹","Thunderstorm, hail"]};
- var a=m[code]||["—","—","—"];return a[S.lang==="ja"?1:S.lang==="en"?2:0]}
-function wmoIcon(code){return code===0?"☀":code<=2?"🌤":code===3?"☁":code>=95?"⛈":code>=51?"🌧":"🌫"}
-function refreshWeatherWidgets(){fetchWeather(false).then(function(j){
- $$(".widget .w-temp").forEach(function(el){el.textContent=Math.round(j.current.temperature_2m)+"°"});
- $$(".widget .w-desc").forEach(function(el){el.textContent=t("weatherIn")+" · "+wmoText(j.current.weather_code)})})
- .catch(function(){$$(".widget .w-desc").forEach(function(el){el.textContent="⚠ "+t("weatherFail")})})}
+/* ---- weather (Open-Meteo, any city) ----
+   Saved places live in S.weather {places:[{name,admin,country,lat,lon,tz,
+   geoId,located}], active:index} and persist with the normal save.
+   The desktop widget always shows the active place, so switching city in
+   the app updates the widget immediately. A built-in preset list covers
+   Taiwan / China / world cities so search still works where the
+   geocoding API is unreachable; Open-Meteo results are appended. */
+var weatherCache={};
+function wxDefaultPlace(){
+ if(S.lang==="cn")return{name:"北京",admin:"",country:"中国",lat:39.9042,lon:116.4074,tz:"Asia/Shanghai"};
+ if(S.lang==="ja")return{name:"東京",admin:"",country:"日本",lat:35.6762,lon:139.6503,tz:"Asia/Tokyo"};
+ if(S.lang==="en")return{name:"Taipei",admin:"",country:"Taiwan",lat:25.033,lon:121.5654,tz:"Asia/Taipei"};
+ return{name:"台北",admin:"",country:"台灣",lat:25.033,lon:121.5654,tz:"Asia/Taipei"}}
+function normalizeWeather(){
+ var w=S.weather;
+ if(!w||typeof w!=="object"||!Array.isArray(w.places))w={places:[],active:0};
+ w.places=w.places.filter(function(p){return p&&typeof p.name==="string"&&!!p.name&&isFinite(p.lat)&&isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180}).slice(0,WX_MAX)
+  .map(function(p){return{name:p.name,admin:typeof p.admin==="string"?p.admin:"",country:typeof p.country==="string"?p.country:"",lat:+p.lat,lon:+p.lon,tz:typeof p.tz==="string"?p.tz:"",geoId:p.geoId||null,located:!!p.located}});
+ if(!w.places.length)w.places=[wxDefaultPlace()];
+ w.active=(typeof w.active==="number"&&isFinite(w.active))?Math.max(0,Math.min(w.places.length-1,Math.floor(w.active))):0;
+ S.weather=w}
+function wxPlace(){normalizeWeather();return S.weather.places[S.weather.active]}
+function wxDisplayName(p){return(p.located&&!p.admin&&!p.country)?t("wxLocate"):p.name}
+function wxSetActive(i){normalizeWeather();S.weather.active=i;save();refreshWeatherWidgets()}
+function wxAddPlace(place){normalizeWeather();
+ for(var i=0;i<S.weather.places.length;i++){var p=S.weather.places[i];
+  if((place.geoId&&p.geoId===place.geoId)||(Math.abs(p.lat-place.lat)<0.08&&Math.abs(p.lon-place.lon)<0.08)){
+   S.weather.active=i;save();refreshWeatherWidgets();return true}}
+ if(S.weather.places.length>=WX_MAX){toast(t("wxPlaceFull"));return false}
+ S.weather.places.push(place);S.weather.active=S.weather.places.length-1;
+ save();refreshWeatherWidgets();return true}
+function wxRemovePlace(i){normalizeWeather();
+ if(S.weather.places.length<=1)return;
+ S.weather.places.splice(i,1);
+ if(S.weather.active>i)S.weather.active--;
+ if(S.weather.active>=S.weather.places.length)S.weather.active=S.weather.places.length-1;
+ save();refreshWeatherWidgets()}
+function fetchJSON(url,ms){var ctl=("AbortController" in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},ms||10000):null;
+ function done(){if(timer)clearTimeout(timer)}
+ return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){
+  done();if(!r.ok)throw new Error(r.status);return r.json()},
+  function(e){done();throw e})}
+function fetchWeather(place,force){
+ var key=place.lat.toFixed(3)+","+place.lon.toFixed(3);
+ if(weatherCache[key]&&!force)return Promise.resolve(weatherCache[key]);
+ var url="https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon
+  +"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"
+  +"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
+  +"&timezone="+(place.tz?encodeURIComponent(place.tz):"auto")+"&forecast_days=7";
+ return fetchJSON(url,12000).then(function(j){weatherCache[key]=j;
+  if(j.timezone&&!place.tz)place.tz=j.timezone;return j})}
+function wmoText(code){var m={0:["晴","晴れ","Clear"],1:["大致晴朗","おおむね晴れ","Mostly clear"],2:["多雲","曇り時々晴れ","Partly cloudy"],3:["陰天","曇り","Overcast"],45:["霧","霧","Fog"],48:["霧","霧","Fog"],51:["毛毛雨","霧雨","Drizzle"],53:["毛毛雨","霧雨","Drizzle"],55:["毛毛雨","霧雨","Drizzle"],56:["凍毛毛雨","着氷性の霧雨","Freezing drizzle"],57:["凍毛毛雨","着氷性の霧雨","Freezing drizzle"],61:["小雨","小雨","Light rain"],63:["雨","雨","Rain"],65:["大雨","大雨","Heavy rain"],66:["凍雨","着氷性の雨","Freezing rain"],67:["凍雨","着氷性の雨","Freezing rain"],71:["小雪","小雪","Light snow"],73:["雪","雪","Snow"],75:["大雪","大雪","Heavy snow"],77:["雪粒","雪あられ","Snow grains"],80:["陣雨","にわか雨","Showers"],81:["陣雨","にわか雨","Showers"],82:["大陣雨","激しいにわか雨","Violent showers"],85:["陣雪","にわか雪","Snow showers"],86:["大陣雪","激しいにわか雪","Heavy snow showers"],95:["雷雨","雷雨","Thunderstorm"],96:["雷雨冰雹","雷雨・雹","Thunderstorm, hail"],99:["雷雨冰雹","雷雨・雹","Thunderstorm, hail"]};
+ var a=m[code]||["—","—","—"];
+ return S.lang==="cn"?toSC(a[0]):a[S.lang==="ja"?1:S.lang==="en"?2:0]}
+function wmoIcon(code){return code===0?"☀":code<=2?"🌤":code===3?"☁":code>=95?"⛈":(code>=71&&code<=77)||code===85||code===86?"❄":code>=51?"🌧":"🌫"}
+function refreshWeatherWidgets(){var place=wxPlace();
+ fetchWeather(place,false).then(function(j){
+  $$(".widget .w-temp").forEach(function(el){el.textContent=wmoIcon(j.current.weather_code)+" "+Math.round(j.current.temperature_2m)+"°"});
+  $$(".widget .w-desc").forEach(function(el){el.textContent=wxDisplayName(place)+" · "+wmoText(j.current.weather_code)})})
+ .catch(function(){$$(".widget .w-desc").forEach(function(el){el.textContent="⚠ "+wxDisplayName(place)+" · "+t("weatherFail")})})}
+/* preset cities: [zh, ja, en, lat, lon, tz, countryZh, countryEn] */
+var WX_PRESETS=[
+["台北","台北","Taipei",25.033,121.565,"Asia/Taipei","台灣","Taiwan"],["新北","新北","New Taipei",25.012,121.465,"Asia/Taipei","台灣","Taiwan"],["桃園","桃園","Taoyuan",24.993,121.301,"Asia/Taipei","台灣","Taiwan"],["中壢","中壢","Zhongli",24.954,121.226,"Asia/Taipei","台灣","Taiwan"],["新竹","新竹","Hsinchu",24.814,120.967,"Asia/Taipei","台灣","Taiwan"],["苗栗","苗栗","Miaoli",24.56,120.821,"Asia/Taipei","台灣","Taiwan"],["台中","台中","Taichung",24.138,120.687,"Asia/Taipei","台灣","Taiwan"],["彰化","彰化","Changhua",24.077,120.538,"Asia/Taipei","台灣","Taiwan"],["南投","南投","Nantou",23.916,120.686,"Asia/Taipei","台灣","Taiwan"],["雲林","雲林","Yunlin",23.709,120.431,"Asia/Taipei","台灣","Taiwan"],["嘉義","嘉義","Chiayi",23.48,120.449,"Asia/Taipei","台灣","Taiwan"],["台南","台南","Tainan",22.999,120.227,"Asia/Taipei","台灣","Taiwan"],["高雄","高雄","Kaohsiung",22.62,120.312,"Asia/Taipei","台灣","Taiwan"],["屏東","屏東","Pingtung",22.677,120.489,"Asia/Taipei","台灣","Taiwan"],["宜蘭","宜蘭","Yilan",24.757,121.753,"Asia/Taipei","台灣","Taiwan"],["花蓮","花蓮","Hualien",23.977,121.604,"Asia/Taipei","台灣","Taiwan"],["台東","台東","Taitung",22.758,121.144,"Asia/Taipei","台灣","Taiwan"],["基隆","基隆","Keelung",25.128,121.742,"Asia/Taipei","台灣","Taiwan"],["澎湖","澎湖","Penghu",23.571,119.579,"Asia/Taipei","台灣","Taiwan"],["金門","金門","Kinmen",24.437,118.318,"Asia/Taipei","台灣","Taiwan"],["馬祖","馬祖","Matsu",26.16,119.951,"Asia/Taipei","台灣","Taiwan"],
+["北京","北京","Beijing",39.904,116.407,"Asia/Shanghai","中國","China"],["上海","上海","Shanghai",31.23,121.474,"Asia/Shanghai","中國","China"],["廣州","広州","Guangzhou",23.129,113.264,"Asia/Shanghai","中國","China"],["深圳","深圳","Shenzhen",22.543,114.058,"Asia/Shanghai","中國","China"],["成都","成都","Chengdu",30.573,104.066,"Asia/Shanghai","中國","China"],["重慶","重慶","Chongqing",29.563,106.551,"Asia/Shanghai","中國","China"],["杭州","杭州","Hangzhou",30.274,120.155,"Asia/Shanghai","中國","China"],["武漢","武漢","Wuhan",30.593,114.305,"Asia/Shanghai","中國","China"],["西安","西安","Xi'an",34.342,108.94,"Asia/Shanghai","中國","China"],["南京","南京","Nanjing",32.06,118.797,"Asia/Shanghai","中國","China"],["天津","天津","Tianjin",39.343,117.361,"Asia/Shanghai","中國","China"],["蘇州","蘇州","Suzhou",31.299,120.585,"Asia/Shanghai","中國","China"],["長沙","長沙","Changsha",28.228,112.939,"Asia/Shanghai","中國","China"],["鄭州","鄭州","Zhengzhou",34.747,113.625,"Asia/Shanghai","中國","China"],["青島","青島","Qingdao",36.067,120.383,"Asia/Shanghai","中國","China"],["大連","大連","Dalian",38.914,121.615,"Asia/Shanghai","中國","China"],["廈門","廈門","Xiamen",24.48,118.089,"Asia/Shanghai","中國","China"],["昆明","昆明","Kunming",25.039,102.718,"Asia/Shanghai","中國","China"],["哈爾濱","ハルビン","Harbin",45.803,126.535,"Asia/Shanghai","中國","China"],["瀋陽","瀋陽","Shenyang",41.805,123.431,"Asia/Shanghai","中國","China"],["長春","長春","Changchun",43.817,125.324,"Asia/Shanghai","中國","China"],["石家莊","石家莊","Shijiazhuang",38.042,114.514,"Asia/Shanghai","中國","China"],["太原","太原","Taiyuan",37.871,112.549,"Asia/Shanghai","中國","China"],["合肥","合肥","Hefei",31.821,117.227,"Asia/Shanghai","中國","China"],["福州","福州","Fuzhou",26.075,119.296,"Asia/Shanghai","中國","China"],["南昌","南昌","Nanchang",28.682,115.858,"Asia/Shanghai","中國","China"],["濟南","濟南","Jinan",36.651,117.12,"Asia/Shanghai","中國","China"],["貴陽","貴陽","Guiyang",26.647,106.63,"Asia/Shanghai","中國","China"],["南寧","南寧","Nanning",22.817,108.367,"Asia/Shanghai","中國","China"],["蘭州","蘭州","Lanzhou",36.061,103.834,"Asia/Shanghai","中國","China"],["海口","海口","Haikou",20.045,110.199,"Asia/Shanghai","中國","China"],["烏魯木齊","ウルムチ","Ürümqi",43.826,87.617,"Asia/Shanghai","中國","China"],["拉薩","ラサ","Lhasa",29.652,91.172,"Asia/Shanghai","中國","China"],["銀川","銀川","Yinchuan",38.487,106.231,"Asia/Shanghai","中國","China"],["西寧","西寧","Xining",36.617,101.778,"Asia/Shanghai","中國","China"],["呼和浩特","フフホト","Hohhot",40.842,111.749,"Asia/Shanghai","中國","China"],
+["香港","香港","Hong Kong",22.319,114.169,"Asia/Hong_Kong","香港","Hong Kong"],["澳門","マカオ","Macau",22.199,113.544,"Asia/Macau","澳門","Macau"],
+["東京","東京","Tokyo",35.677,139.651,"Asia/Tokyo","日本","Japan"],["大阪","大阪","Osaka",34.694,135.502,"Asia/Tokyo","日本","Japan"],["京都","京都","Kyoto",35.012,135.768,"Asia/Tokyo","日本","Japan"],
+["首爾","ソウル","Seoul",37.567,126.978,"Asia/Seoul","韓國","South Korea"],["曼谷","バンコク","Bangkok",13.756,100.502,"Asia/Bangkok","泰國","Thailand"],["新加坡","シンガポール","Singapore",1.352,103.82,"Asia/Singapore","新加坡","Singapore"],["吉隆坡","クアラルンプール","Kuala Lumpur",3.139,101.687,"Asia/Kuala_Lumpur","馬來西亞","Malaysia"],["雅加達","ジャカルタ","Jakarta",-6.209,106.846,"Asia/Jakarta","印尼","Indonesia"],["馬尼拉","マニラ","Manila",14.6,120.984,"Asia/Manila","菲律賓","Philippines"],["河內","ハノイ","Hanoi",21.028,105.854,"Asia/Ho_Chi_Minh","越南","Vietnam"],
+["雪梨","シドニー","Sydney",-33.869,151.209,"Australia/Sydney","澳洲","Australia"],["墨爾本","メルボルン","Melbourne",-37.814,144.963,"Australia/Melbourne","澳洲","Australia"],["奧克蘭","オークランド","Auckland",-36.849,174.763,"Pacific/Auckland","紐西蘭","New Zealand"],
+["倫敦","ロンドン","London",51.507,-0.128,"Europe/London","英國","United Kingdom"],["巴黎","パリ","Paris",48.857,2.352,"Europe/Paris","法國","France"],["柏林","ベルリン","Berlin",52.52,13.405,"Europe/Berlin","德國","Germany"],["羅馬","ローマ","Rome",41.903,12.496,"Europe/Rome","義大利","Italy"],["馬德里","マドリード","Madrid",40.417,-3.704,"Europe/Madrid","西班牙","Spain"],["阿姆斯特丹","アムステルダム","Amsterdam",52.368,4.904,"Europe/Amsterdam","荷蘭","Netherlands"],
+["紐約","ニューヨーク","New York",40.713,-74.006,"America/New_York","美國","United States"],["洛杉磯","ロサンゼルス","Los Angeles",34.052,-118.244,"America/Los_Angeles","美國","United States"],["舊金山","サンフランシスコ","San Francisco",37.775,-122.419,"America/Los_Angeles","美國","United States"],["芝加哥","シカゴ","Chicago",41.878,-87.63,"America/Chicago","美國","United States"],["多倫多","トロント","Toronto",43.653,-79.383,"America/Toronto","加拿大","Canada"],["溫哥華","バンクーバー","Vancouver",49.283,-123.121,"America/Vancouver","加拿大","Canada"],["檀香山","ホノルル","Honolulu",21.307,-157.858,"Pacific/Honolulu","美國","United States"]];
+function wxPresetPlace(p){
+ return{name:S.lang==="ja"?p[1]:S.lang==="en"?p[2]:S.lang==="cn"?toSC(p[0]):p[0],
+  admin:"",country:S.lang==="en"?p[7]:S.lang==="cn"?toSC(p[6]):p[6],
+  lat:p[3],lon:p[4],tz:p[5],geoId:null,located:false}}
+function wxPresetSearch(q){
+ q=q.toLowerCase().replace(/\s+/g,"").replace(/臺/g,"台");
+ if(!q)return[];
+ return WX_PRESETS.filter(function(p){
+  return p[0].replace(/臺/g,"台").indexOf(q)>=0||toSC(p[0]).indexOf(q)>=0
+   ||p[1].indexOf(q)>=0||p[2].toLowerCase().replace(/\s+/g,"").indexOf(q)>=0})
+  .slice(0,8).map(wxPresetPlace)}
+function wxPopular(){
+ return["台北","北京","上海","東京","首爾","香港","曼谷","新加坡","倫敦","巴黎","紐約","雪梨"]
+  .map(function(n){for(var i=0;i<WX_PRESETS.length;i++)if(WX_PRESETS[i][0]===n)return wxPresetPlace(WX_PRESETS[i]);return null})
+  .filter(Boolean)}
 APPFN.weather=function(body){
- function render(j){var c=j.current,loc=S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":"zh-TW";
-  var html='<div class="pad"><div class="card" style="text-align:center;background:linear-gradient(160deg,#8fe3ff,#d8f7c8)"><div style="font-size:52px">'+wmoIcon(c.weather_code)+'</div><div style="font-size:54px;font-weight:300">'+Math.round(c.temperature_2m)+'°C</div><div style="font-size:17px">'+esc(t("weatherIn"))+" · "+esc(wmoText(c.weather_code))+'</div><div class="muted" style="margin-top:8px">'+esc(t("feels"))+" "+Math.round(c.apparent_temperature)+"° · "+esc(t("humidity"))+" "+c.relative_humidity_2m+"% · "+esc(t("wind"))+" "+Math.round(c.wind_speed_10m)+' km/h</div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-top:12px">';
+ body.innerHTML='<div class="pad">'
+  +'<div class="wx-tools"><input class="inp wx-q" type="search" placeholder="'+esc(t("wxSearchPh"))+'" aria-label="'+esc(t("wxSearch"))+'">'
+  +'<button class="btn primary wx-search">🔍 '+esc(t("wxSearch"))+'</button>'
+  +'<button class="btn wx-locate">📍 '+esc(t("wxLocate"))+'</button></div>'
+  +'<div class="wx-results" hidden></div>'
+  +'<div class="muted" style="margin-top:12px">'+esc(t("wxSaved"))+'</div><div class="wx-chips"></div>'
+  +'<div class="wx-main" style="margin-top:12px"></div></div>';
+ var q=body.querySelector(".wx-q"),results=body.querySelector(".wx-results"),
+     chips=body.querySelector(".wx-chips"),main=body.querySelector(".wx-main");
+ function renderChips(){normalizeWeather();
+  chips.innerHTML=S.weather.places.map(function(p,i){
+   return'<span class="wx-chip'+(i===S.weather.active?" on":"")+'">'
+    +'<button class="wx-go" data-i="'+i+'" aria-pressed="'+(i===S.weather.active)+'">'
+    +(p.located?"📍 ":"")+esc(wxDisplayName(p))+"</button>"
+    +(S.weather.places.length>1?'<button class="wx-x" data-x="'+i+'" title="'+esc(t("wxRemovePlace"))+'" aria-label="'+esc(t("wxRemovePlace"))+"："+esc(wxDisplayName(p))+'">×</button>':"")
+    +"</span>"}).join("");
+  $$(".wx-go",chips).forEach(function(b){b.addEventListener("click",function(){
+   wxSetActive(+b.dataset.i);renderChips();load(false)})});
+  $$(".wx-x",chips).forEach(function(b){b.addEventListener("click",function(){
+   wxRemovePlace(+b.dataset.x);renderChips();load(false)})})}
+ function renderMain(j){var place=wxPlace(),c=j.current;
+  var sub=[place.admin,place.country].filter(Boolean).join(" · ");
+  var local="";try{local=new Date().toLocaleString(locale(),{timeZone:j.timezone||place.tz||undefined,
+   month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"})}catch(e){}
+  var html='<div class="card wx-card" style="text-align:center;background:linear-gradient(160deg,#8fe3ff,#d8f7c8)">'
+   +'<div style="font-size:52px">'+wmoIcon(c.weather_code)+"</div>"
+   +'<div style="font-size:54px;font-weight:300">'+Math.round(c.temperature_2m)+"°C</div>"
+   +'<div style="font-size:17px">'+esc(wxDisplayName(place))+" · "+esc(wmoText(c.weather_code))+"</div>"
+   +(sub||local?'<div class="muted" style="margin-top:4px">'+esc(sub)+(sub&&local?" · ":"")+esc(local)+"</div>":"")
+   +'<div class="muted" style="margin-top:8px">'+esc(t("feels"))+" "+Math.round(c.apparent_temperature)+"° · "
+   +esc(t("humidity"))+" "+c.relative_humidity_2m+"% · "+esc(t("wind"))+" "+Math.round(c.wind_speed_10m)+" km/h</div></div>"
+   +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-top:12px">';
   j.daily.time.forEach(function(d,i){var dt=new Date(d+"T00:00:00");
-   html+='<div class="card" style="text-align:center"><div class="muted">'+esc(dt.toLocaleDateString(loc,{weekday:"short",month:"numeric",day:"numeric"}))+'</div><div style="font-size:28px">'+wmoIcon(j.daily.weather_code[i])+'</div><div><strong>'+Math.round(j.daily.temperature_2m_max[i])+"°</strong> / "+Math.round(j.daily.temperature_2m_min[i])+"°</div></div>"});
-  html+='</div><div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="btn rf">↻ '+esc(t("refresh"))+'</button><span class="muted">Open-Meteo · 25.03, 121.57</span></div></div>';
-  body.innerHTML=html;
-  body.querySelector(".rf").addEventListener("click",function(){load(true)});
-  var mainCard=body.querySelector(".card");mainCard.style.cursor="pointer";mainCard.title=t("refresh");
-  mainCard.addEventListener("click",function(){load(true)})}
- function load(force){body.innerHTML='<div class="pad muted">'+esc(t("loading"))+"</div>";
-  fetchWeather(force).then(render).catch(function(){
-   body.innerHTML='<div class="pad"><div class="card">'+esc(t("weatherFail"))+'</div><button class="btn rf" style="margin-top:12px">↻ '+esc(t("refresh"))+"</button></div>";
-   body.querySelector(".rf").addEventListener("click",function(){load(true)})})}
- load(false)};
+   var pop=j.daily.precipitation_probability_max?j.daily.precipitation_probability_max[i]:null;
+   html+='<div class="card" style="text-align:center"><div class="muted">'
+    +esc(dt.toLocaleDateString(locale(),{weekday:"short",month:"numeric",day:"numeric"}))+"</div>"
+    +'<div style="font-size:28px">'+wmoIcon(j.daily.weather_code[i])+"</div>"
+    +"<div><strong>"+Math.round(j.daily.temperature_2m_max[i])+"°</strong> / "+Math.round(j.daily.temperature_2m_min[i])+"°</div>"
+    +(pop!=null?'<div class="muted">💧 '+pop+"%</div>":"")+"</div>"});
+  html+='</div><div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+   +'<button class="btn wx-rf">↻ '+esc(t("refresh"))+'</button>'
+   +'<span class="muted">Open-Meteo · '+place.lat.toFixed(2)+", "+place.lon.toFixed(2)+"</span></div>";
+  main.innerHTML=html;
+  main.querySelector(".wx-rf").addEventListener("click",function(){load(true)});
+  var card=main.querySelector(".wx-card");card.style.cursor="pointer";card.title=t("refresh");
+  card.addEventListener("click",function(){load(true)})}
+ function load(force){var place=wxPlace(),key=place.lat+","+place.lon;
+  main.innerHTML='<div class="muted">'+esc(t("loading"))+"</div>";
+  fetchWeather(place,force).then(function(j){
+   var now=wxPlace();if(now.lat+","+now.lon!==key)return;renderMain(j)})
+  .catch(function(){
+   main.innerHTML='<div class="card">⚠ '+esc(t("weatherFail"))
+    +'<div class="muted" style="margin-top:6px">'+esc(t("wxNetHint"))+"</div></div>"
+    +'<button class="btn wx-rf" style="margin-top:12px">↻ '+esc(t("refresh"))+"</button>";
+   main.querySelector(".wx-rf").addEventListener("click",function(){load(true)})})}
+ function showResults(list,label){
+  results.hidden=false;
+  results.innerHTML=(label?'<div class="muted">'+esc(label)+"</div>":"")
+   +list.map(function(p,i){
+    var sub=[p.admin,p.country].filter(Boolean).join(" · ");
+    return'<button class="btn wx-result" data-i="'+i+'"><span><strong>'+esc(p.name)+"</strong>"
+     +(sub?' <span class="muted">'+esc(sub)+"</span>":"")+'</span>'
+     +'<span class="muted">'+p.lat.toFixed(2)+", "+p.lon.toFixed(2)+"</span></button>"}).join("");
+  $$(".wx-result",results).forEach(function(b){b.addEventListener("click",function(){
+   if(wxAddPlace(list[+b.dataset.i])){results.hidden=true;q.value="";renderChips();load(false)}})})}
+ function apiSearch(name){
+  var lang=S.lang==="ja"?"ja":S.lang==="en"?"en":"zh";
+  return fetchJSON("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)
+   +"&count=8&language="+lang+"&format=json",12000).then(function(j){
+   var list=(j&&j.results)||[];
+   if(!list.length&&name.indexOf("台")>=0&&name.indexOf("臺")<0)return apiSearch(name.replace(/台/g,"臺"));
+   return list.map(function(r){
+    var admin=(r.admin2&&r.admin2!==r.name)?r.admin2:(r.admin1||"");
+    if(admin.indexOf(" or ")>=0)admin=admin.split(" or ").pop();
+    if(admin===r.country)admin="";
+    var place={name:r.name,admin:admin,country:r.country||"",lat:r.latitude,lon:r.longitude,
+     tz:r.timezone||"",geoId:r.id||null,located:false};
+    if(S.lang==="cn"){place.name=toSC(place.name);place.admin=toSC(place.admin);place.country=toSC(place.country)}
+    return place})})}
+ function doSearch(){var name=q.value.trim();
+  if(!name){showResults(wxPopular(),t("wxPopular"));return}
+  var local=wxPresetSearch(name);
+  results.hidden=false;
+  results.innerHTML='<div class="muted">'+esc(t("wxSearching"))+"</div>";
+  apiSearch(name).then(function(remote){
+   var merged=local.concat(remote.filter(function(p){
+    return!local.some(function(l){return Math.abs(l.lat-p.lat)<0.15&&Math.abs(l.lon-p.lon)<0.15})})).slice(0,10);
+   if(!merged.length){results.innerHTML='<div class="card">'+esc(t("wxNoResults"))+"</div>";return}
+   showResults(merged,"")})
+  .catch(function(){
+   if(local.length){showResults(local,"");return}
+   results.innerHTML='<div class="card">⚠ '+esc(t("wxSearchFail"))
+    +'<div class="muted" style="margin-top:6px">'+esc(t("wxNetHint"))+"</div></div>"})}
+ function reverseName(lat,lon){
+  var lang=S.lang==="ja"?"ja":S.lang==="en"?"en":"zh";
+  return fetchJSON("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat
+   +"&longitude="+lon+"&localityLanguage="+lang,6000).then(function(j){
+   var info={name:j.locality||j.city||"",admin:j.principalSubdivision||"",country:j.countryName||""};
+   if(info.admin===info.name)info.admin=j.city&&j.city!==info.name?j.city:"";
+   if(S.lang==="cn"){info.name=toSC(info.name);info.admin=toSC(info.admin);info.country=toSC(info.country)}
+   return info}).catch(function(){return{}})}
+ function doLocate(){var btn=body.querySelector(".wx-locate");
+  if(!navigator.geolocation){toast(t("wxGeoUnsupported"));return}
+  btn.disabled=true;btn.textContent="📍 "+t("wxLocating");
+  function reset(){btn.disabled=false;btn.textContent="📍 "+t("wxLocate")}
+  navigator.geolocation.getCurrentPosition(function(pos){
+   /* city-level precision is enough for weather; do not store exact GPS */
+   var lat=Math.round(pos.coords.latitude*100)/100,lon=Math.round(pos.coords.longitude*100)/100;
+   reverseName(lat,lon).then(function(info){
+    var place={name:info.name||t("wxLocate"),admin:info.admin||"",country:info.country||"",
+     lat:lat,lon:lon,tz:"",geoId:null,located:true};
+    normalizeWeather();
+    var idx=-1;S.weather.places.forEach(function(p,i){if(p.located)idx=i});
+    if(idx>=0){S.weather.places[idx]=place;S.weather.active=idx;save();refreshWeatherWidgets()}
+    else if(!wxAddPlace(place)){reset();return}
+    reset();renderChips();load(true)})},
+   function(){reset();toast(t("wxGeoFail"))},
+   {timeout:12000,maximumAge:600000})}
+ body.querySelector(".wx-search").addEventListener("click",doSearch);
+ q.addEventListener("keydown",function(e){if(e.key==="Enter")doSearch()});
+ body.querySelector(".wx-locate").addEventListener("click",doLocate);
+ renderChips();load(false)};
 /* ---- world clock 41 cities ---- */
 var CITIES=[["台北","台北","Taipei","Asia/Taipei"],["東京","東京","Tokyo","Asia/Tokyo"],["大阪","大阪","Osaka","Asia/Tokyo"],["首爾","ソウル","Seoul","Asia/Seoul"],["北京","北京","Beijing","Asia/Shanghai"],["上海","上海","Shanghai","Asia/Shanghai"],["香港","香港","Hong Kong","Asia/Hong_Kong"],["新加坡","シンガポール","Singapore","Asia/Singapore"],["曼谷","バンコク","Bangkok","Asia/Bangkok"],["雅加達","ジャカルタ","Jakarta","Asia/Jakarta"],["馬尼拉","マニラ","Manila","Asia/Manila"],["河內","ハノイ","Hanoi","Asia/Ho_Chi_Minh"],["吉隆坡","クアラルンプール","Kuala Lumpur","Asia/Kuala_Lumpur"],["新德里","ニューデリー","New Delhi","Asia/Kolkata"],["孟買","ムンバイ","Mumbai","Asia/Kolkata"],["杜拜","ドバイ","Dubai","Asia/Dubai"],["伊斯坦堡","イスタンブール","Istanbul","Europe/Istanbul"],["莫斯科","モスクワ","Moscow","Europe/Moscow"],["倫敦","ロンドン","London","Europe/London"],["巴黎","パリ","Paris","Europe/Paris"],["柏林","ベルリン","Berlin","Europe/Berlin"],["羅馬","ローマ","Rome","Europe/Rome"],["馬德里","マドリード","Madrid","Europe/Madrid"],["阿姆斯特丹","アムステルダム","Amsterdam","Europe/Amsterdam"],["斯德哥爾摩","ストックホルム","Stockholm","Europe/Stockholm"],["紐約","ニューヨーク","New York","America/New_York"],["芝加哥","シカゴ","Chicago","America/Chicago"],["丹佛","デンバー","Denver","America/Denver"],["洛杉磯","ロサンゼルス","Los Angeles","America/Los_Angeles"],["舊金山","サンフランシスコ","San Francisco","America/Los_Angeles"],["溫哥華","バンクーバー","Vancouver","America/Vancouver"],["多倫多","トロント","Toronto","America/Toronto"],["墨西哥城","メキシコシティ","Mexico City","America/Mexico_City"],["聖保羅","サンパウロ","São Paulo","America/Sao_Paulo"],["布宜諾斯艾利斯","ブエノスアイレス","Buenos Aires","America/Argentina/Buenos_Aires"],["開羅","カイロ","Cairo","Africa/Cairo"],["約翰尼斯堡","ヨハネスブルク","Johannesburg","Africa/Johannesburg"],["雪梨","シドニー","Sydney","Australia/Sydney"],["墨爾本","メルボルン","Melbourne","Australia/Melbourne"],["奧克蘭","オークランド","Auckland","Pacific/Auckland"],["檀香山","ホノルル","Honolulu","Pacific/Honolulu"]];
+function cityName(c){return S.lang==="cn"?toSC(c[0]):c[S.lang==="ja"?1:S.lang==="en"?2:0]}
 APPFN.worldclock=function(body){
  body.innerHTML='<div class="wclock"></div>';var grid=body.querySelector(".wclock");
  if(!S.worldFav)S.worldFav=[];
@@ -2614,14 +2866,14 @@ APPFN.worldclock=function(body){
  sorted.forEach(function(c){var d=document.createElement("div");d.className="card";
   d.style.cssText="width:100%;position:relative";
   var fav=S.worldFav.indexOf(c[3])>=0;
-  d.innerHTML="<div><strong>"+esc(c[S.lang==="ja"?1:S.lang==="en"?2:0])+'</strong></div><div class="t">--:--</div><div class="muted d"></div><button class="btn fav" title="'+esc(t("favorite"))+'" aria-label="'+esc(t("favorite"))+" "+esc(c[S.lang==="ja"?1:S.lang==="en"?2:0])+'" style="position:absolute;top:6px;right:6px;padding:2px 9px;min-height:30px">'+(fav?"★":"☆")+"</button>";
+  d.innerHTML="<div><strong>"+esc(cityName(c))+'</strong></div><div class="t">--:--</div><div class="muted d"></div><button class="btn fav" title="'+esc(t("favorite"))+'" aria-label="'+esc(t("favorite"))+" "+esc(cityName(c))+'" style="position:absolute;top:6px;right:6px;padding:2px 9px;min-height:30px">'+(fav?"★":"☆")+"</button>";
   d.dataset.tz=c[3];
   d.querySelector(".fav").addEventListener("click",function(e){e.stopPropagation();
    var i=S.worldFav.indexOf(c[3]);if(i>=0)S.worldFav.splice(i,1);else S.worldFav.push(c[3]);
    save();mountApp("worldclock")});
-  d.addEventListener("click",function(){toast(c[S.lang==="ja"?1:S.lang==="en"?2:0]+" · "+d.querySelector(".t").textContent+" · "+t("localTime"))});
+  d.addEventListener("click",function(){toast(cityName(c)+" · "+d.querySelector(".t").textContent+" · "+t("localTime"))});
   grid.appendChild(d)});
- function tick(){var now=new Date(),loc=S.lang==="ja"?"ja-JP":S.lang==="en"?"en-US":"zh-TW";
+ function tick(){var now=new Date(),loc=locale();
   $$(".card",grid).forEach(function(el){var tz=el.dataset.tz;
    el.querySelector(".t").textContent=now.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:tz});
    el.querySelector(".d").textContent=now.toLocaleDateString(loc,{month:"numeric",day:"numeric",weekday:"short",timeZone:tz})})}
@@ -2638,6 +2890,7 @@ APPFN.messenger=function(body){
  var replies={zh:["哈哈真的假的","我剛剛餵了水族箱的魚，牠們超開心","你那邊桌面氣泡戳幾顆了？","等等我去泡杯珍奶再回來","這個桌面好懷舊喔，我的青春","嗯嗯，我懂我懂"],
   ja:["ぷくっ！了解〜","本当？面白い！","さっき草原で日向ぼっこしてた ☀","あとでマインスイーパーしない？","泡の雨きれいだね 🫧","うんうん、わかる"],
   en:["Pop pop! Got it~","Really? That's fun!","I was sunbathing on the meadow ☀","Minesweeper later?","The bubble rain is so pretty 🫧","Mhm, I get it"]};
+ replies.cn=replies.zh.map(toSC);
  var EMOTICONS=["（微笑）","（大笑）","（眨眼）","（驚訝）","（愛心）","（大拇指）","（哭哭）","（生氣）","（星星）","（音符）"];
  if(!S.messenger)S.messenger={status:"online",chats:{}};
  var cur=0;
@@ -2647,20 +2900,20 @@ APPFN.messenger=function(body){
  function statusLabel(st){return st==="online"?t("online"):st==="busy"?t("busy"):st==="away"?t("away"):t("offline")}
  function statusDot(st){return st==="online"?"#34c759":st==="busy"?"#f2603e":st==="away"?"#ffb02e":"#9aa7b1"}
  contacts.forEach(function(c,i){var b=document.createElement("button");b.className="btn cbtn";b.style.flex="0 0 auto";
-  b.innerHTML='<span class="orb" style="--c1:'+c.c[0]+";--c2:"+c.c[1]+';width:24px;height:24px;display:inline-flex;vertical-align:-6px;margin-right:6px;font-size:12px">'+c.g+"</span>"+esc(c.name)+' <span style="color:'+statusDot(c.status)+'">●</span> <span class="muted">'+esc(statusLabel(c.status))+"</span>";
+  b.innerHTML='<span class="orb" style="--c1:'+c.c[0]+";--c2:"+c.c[1]+';width:24px;height:24px;display:inline-flex;vertical-align:-6px;margin-right:6px;font-size:12px">'+c.g+"</span>"+esc(maybeSC(c.name))+' <span style="color:'+statusDot(c.status)+'">●</span> <span class="muted">'+esc(statusLabel(c.status))+"</span>";
   b.addEventListener("click",function(){cur=i;render()});bar.appendChild(b)});
  var stSel=document.createElement("select");stSel.className="inp";stSel.title=t("status");
  ["online","busy","away","offline"].forEach(function(st){var o=document.createElement("option");o.value=st;o.textContent="● "+statusLabel(st);if(S.messenger.status===st)o.selected=true;stSel.appendChild(o)});
  stSel.addEventListener("change",function(){S.messenger.status=stSel.value;save();toast(t("status")+"："+statusLabel(stSel.value));render()});
  bar.appendChild(stSel);
- EMOTICONS.forEach(function(e){var b=document.createElement("button");b.className="btn";b.style.padding="4px 9px";b.style.minHeight="32px";b.style.flex="0 0 auto";b.textContent=e;
-  b.addEventListener("click",function(){inp.value+=e;inp.focus()});emobar.appendChild(b)});
+ EMOTICONS.forEach(function(e){var b=document.createElement("button");b.className="btn";b.style.padding="4px 9px";b.style.minHeight="32px";b.style.flex="0 0 auto";b.textContent=maybeSC(e);
+  b.addEventListener("click",function(){inp.value+=maybeSC(e);inp.focus()});emobar.appendChild(b)});
  function hist(){var id=contacts[cur].id;if(!S.messenger.chats[id])S.messenger.chats[id]=[];return S.messenger.chats[id]}
  function render(){var c=contacts[cur];
   $$(".cbtn",bar).forEach(function(b,i){b.classList.toggle("primary",i===cur)});
-  moodbar.textContent=c.name+" · "+statusLabel(c.status)+" · "+c.mood+"　|　"+userName()+" · "+statusLabel(S.messenger.status);
+  moodbar.textContent=maybeSC(c.name)+" · "+statusLabel(c.status)+" · "+maybeSC(c.mood)+"　|　"+userName()+" · "+statusLabel(S.messenger.status);
   log.innerHTML="";var h=hist();
-  if(!h.length)log.innerHTML='<div class="muted" style="text-align:center;padding:20px">'+esc(c.name)+" · "+esc(statusLabel(c.status))+"<br>"+esc(c.mood)+"</div>";
+  if(!h.length)log.innerHTML='<div class="muted" style="text-align:center;padding:20px">'+esc(maybeSC(c.name))+" · "+esc(statusLabel(c.status))+"<br>"+esc(maybeSC(c.mood))+"</div>";
   h.forEach(function(m){var d=document.createElement("div");d.className="msg "+m.who;d.textContent=m.text;log.appendChild(d)});
   log.scrollTop=log.scrollHeight}
  function reply(who,text){var id=contacts[who].id;
@@ -2668,7 +2921,7 @@ APPFN.messenger=function(body){
    S.messenger.chats[id].push({who:"them",text:"… "+t("typing")});if(cur===who)render()},500);
   setTimeout(function(){var h=S.messenger.chats[id];h.pop();
    var arr=replies[S.lang]||replies.zh;
-   var txt=/震動|nudge/.test(text)?"哇！視窗在震，嚇我一跳哈哈":arr[Math.floor(Math.random()*arr.length)];
+   var txt=maybeSC(/震動|nudge|震动/.test(text)?"哇！視窗在震，嚇我一跳哈哈":arr[Math.floor(Math.random()*arr.length)]);
    h.push({who:"them",text:txt});save();if(cur===who)render();
    if(audio())tone(1046,AC.currentTime,.18,"sine",.1,1568)},1600)}
  function send(){var v=inp.value.trim();if(!v)return;inp.value="";
@@ -2783,7 +3036,7 @@ APPFN.settings=function(body){
  html+='</div><h2 class="sec">'+esc(t("language"))+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap">';
  LANGS.forEach(function(l){html+='<button class="btn'+(l===S.lang?" primary":"")+'" data-lang="'+l+'">'+esc(STR[l].langName)+"</button>"});
  html+='</div><h2 class="sec">'+esc(t("wallpaper"))+'</h2><div class="wallGrid">';
- WALLS.forEach(function(w){html+='<button data-wall="'+w.id+'" class="'+(S.wallpaper===w.id?"on":"")+'">'+(w.img?'<img src="'+w.img+'" alt="" loading="lazy" decoding="async">':'<div class="csswall" style="background:'+w.css+'"></div>')+'<div style="font-size:12px;padding:5px">'+esc(w.n[S.lang]||w.n.zh)+"</div></button>"});
+ WALLS.forEach(function(w){html+='<button data-wall="'+w.id+'" class="'+(S.wallpaper===w.id?"on":"")+'">'+(w.img?'<img src="'+w.img+'" alt="" loading="lazy" decoding="async">':'<div class="csswall" style="background:'+w.css+'"></div>')+'<div style="font-size:12px;padding:5px">'+esc(locName(w.n))+"</div></button>"});
  html+='</div><h2 class="sec">'+esc(t("volume"))+' / '+esc(t("clickSound"))+"</h2>";
  html+='<label class="row">🔊 <input type="range" id="setVol" min="0" max="100" value="'+Math.round(S.volume*100)+'" style="flex:1"><span id="setVolV">'+Math.round(S.volume*100)+"%</span></label>";
  html+='<label class="row"><input type="checkbox" id="setClick" '+(S.clickSound?"checked":"")+"> 🔔 "+esc(t("clickSound"))+" (Vista / Aero / Win7)</label>";
@@ -2875,11 +3128,11 @@ function musicPlayNow(){
 APPFN.music=function(body){
  function render(){var tr=TRACKS[musicState.track];
   body.classList.toggle("winamp",S.playerSkin==="winamp");
-  body.innerHTML='<div class="pad" style="text-align:center">'+iconOrb("music",["#c39bf7","#7a4fd0"],"","width:104px;height:104px;margin:8px auto")+'<h3 style="margin:6px 0 2px;font-size:20px">'+esc(tr.name[S.lang]||tr.name.zh)+'</h3><div class="muted">Aero Synth · '+tr.bpm+' BPM</div><div class="eq'+(musicState.playing?" play":"")+'">'+Array(14).fill("<i></i>").join("")+'</div><div class="prog music-prog"><i style="width:'+(musicState.step/32*100)+'%"></i></div><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn pv">⏮ '+esc(t("prev"))+'</button><button class="btn primary pp" style="min-width:118px">'+(musicState.playing?"⏸ "+esc(t("pause")):"▶ "+esc(t("play")))+'</button><button class="btn nx">'+esc(t("next"))+' ⏭</button></div><ul class="list" style="text-align:left;margin-top:16px"></ul></div>';
+  body.innerHTML='<div class="pad" style="text-align:center">'+iconOrb("music",["#c39bf7","#7a4fd0"],"","width:104px;height:104px;margin:8px auto")+'<h3 style="margin:6px 0 2px;font-size:20px">'+esc(locName(tr.name))+'</h3><div class="muted">Aero Synth · '+tr.bpm+' BPM</div><div class="eq'+(musicState.playing?" play":"")+'">'+Array(14).fill("<i></i>").join("")+'</div><div class="prog music-prog"><i style="width:'+(musicState.step/32*100)+'%"></i></div><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn pv">⏮ '+esc(t("prev"))+'</button><button class="btn primary pp" style="min-width:118px">'+(musicState.playing?"⏸ "+esc(t("pause")):"▶ "+esc(t("play")))+'</button><button class="btn nx">'+esc(t("next"))+' ⏭</button></div><ul class="list" style="text-align:left;margin-top:16px"></ul></div>';
   $$(".eq i",body).forEach(function(el,i){el.style.animationDelay=(i*0.07)+"s"});
   var ul=body.querySelector(".list");
   TRACKS.forEach(function(x,i){var li=document.createElement("li");
-   li.innerHTML=iconOrb("music",["#c39bf7","#7a4fd0"])+'<span>'+esc(x.name[S.lang]||x.name.zh)+'</span>'+(i===musicState.track?'<span class="muted">●</span>':"");
+   li.innerHTML=iconOrb("music",["#c39bf7","#7a4fd0"])+'<span>'+esc(locName(x.name))+'</span>'+(i===musicState.track?'<span class="muted">●</span>':"");
    li.addEventListener("click",function(){musicState.track=i;musicState.step=0;musicPlay();render()});
    ul.appendChild(li)});
   body.querySelector(".pp").addEventListener("click",function(){
@@ -3157,12 +3410,13 @@ APPFN.dialup=function(body){
  var STEPS={zh:["正在撥號 0800-123-456…","數據機握手中（嗶——滋滋滋）…","驗證使用者名稱與密碼…","正在登入網路…","連線成功！"],
   ja:["0800-123-456 にダイヤル中…","モデム握手中（ピー、ザザッ）…","ユーザー名とパスワードを確認中…","ネットワークにログイン中…","接続成功！"],
   en:["Dialing 0800-123-456…","Modem handshake (beeeep, screech)…","Verifying username and password…","Logging on to network…","Connected!"]};
+STEPS.cn=STEPS.zh.map(toSC);
  function render(){var spd=dialConn?dialConn.speed:S.dialSpeed;
   var kbps=dialConn?dialConn.kbps:(spd==="56"?53.3:28.8);
   var seconds=dialElapsed();
-  var msg=phase==="idle"?(S.lang==="ja"?"準備完了。電話線はつながっていますか？":S.lang==="en"?"Ready to dial. Is the phone line plugged in?":"準備撥接。電話線插好了嗎？")
+  var msg=phase==="idle"?(S.lang==="ja"?"準備完了。電話線はつながっていますか？":S.lang==="en"?"Ready to dial. Is the phone line plugged in?":S.lang==="cn"?"准备拨号。电话线插好了吗？":"準備撥接。電話線插好了嗎？")
    :phase==="dialing"?STEPS[S.lang][step]
-   :(S.lang==="ja"?"接続速度 ":S.lang==="en"?"Connected at ":"連線速度 ")+kbps+" Kbps · "+fmtDialDur(seconds)+" · "+dialDataText();
+   :(S.lang==="ja"?"接続速度 ":S.lang==="en"?"Connected at ":S.lang==="cn"?"连接速度 ":"連線速度 ")+kbps+" Kbps · "+fmtDialDur(seconds)+" · "+dialDataText();
   var bars="";for(var i=0;i<24;i++){var on=phase==="online"||(phase==="dialing"&&i<=step*5);
    bars+='<span style="flex:1;height:10px;border-radius:2px;background:'+(on?(i%3===0?"#ffb02e":"#34c759"):"rgba(255,255,255,.15)")+';opacity:'+(phase==="online"?(.45+((i*37+seconds*13)%55)/100):1)+'"></span>'}
   body.innerHTML='<div class="pad"><div style="background:#06283f;border-radius:14px;padding:14px 16px;font-family:ui-monospace,monospace;color:#7fe8a0;box-shadow:inset 0 2px 14px rgba(0,0,0,.6)">'+
@@ -3276,7 +3530,7 @@ $("#dosIn").addEventListener("keydown",function(e){
  dosPrint("");
  $("#dosOut").scrollTop=$("#dosOut").scrollHeight});
 /* ================= init ================= */
-document.documentElement.lang=S.lang==="ja"?"ja":S.lang==="en"?"en":"zh-Hant";
+document.documentElement.lang=S.lang==="ja"?"ja":S.lang==="en"?"en":S.lang==="cn"?"zh-Hans":"zh-Hant";applyChromeLang();
 if(!THEMES.some(function(x){return x.id===S.theme}))S.theme="aero";
 prevTheme=S.theme==="dos"?"aero":S.theme;
 boot(S.theme);
