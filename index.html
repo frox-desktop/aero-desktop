@@ -19,13 +19,20 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden}
-body{font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Hiragino Sans",system-ui,sans-serif;color:#123;background:#000;user-select:none}
+body{font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Hiragino Sans",system-ui,sans-serif;color:#123;background:#000}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid rgba(43,155,228,.85);outline-offset:2px;border-radius:6px}
 .dicon:focus-visible,#loginMenu .lmItem:focus-visible{outline-offset:-1px}
-/* iOS Safari: with user-select:none on body, inputs stay uneditable
-   (no keyboard, no caret) unless -webkit-user-select:text is set here */
-input,textarea,select,[contenteditable]{font:inherit;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+/* iOS Safari: user-select:none on an ancestor can make fields inside it
+   refuse focus entirely (tap lands, no caret, no keyboard), and an
+   override on the field alone is not always enough. So selection is
+   only disabled on chrome that never contains a field; windows, menus
+   and widgets stay selectable, and fields opt back in explicitly. */
+#icons,#taskbar,#macBar,#dock,.titlebar,.widget h4,#pet,#boot,#login,#shutdown,#saver,#bsod{-webkit-user-select:none;user-select:none}
+body.widget-editing .widget{-webkit-user-select:none;user-select:none}
+input,textarea,select,[contenteditable]{font:inherit;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;pointer-events:auto}
+/* 16px keeps iOS from zooming (and shifting the field) on focus */
+input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),textarea,select{font-size:16px}
 .winbody input,.winbody textarea{pointer-events:auto;position:relative;z-index:2}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(90,140,180,.55);border-radius:6px}::-webkit-scrollbar-track{background:rgba(255,255,255,.25)}
 #screen{position:fixed;inset:0;overflow:hidden}
@@ -112,13 +119,14 @@ body[data-theme="win98"] .orb .pic{filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))
 body[data-theme="win98"] .dicon:hover .orb,body[data-theme="win98"] .sapp:hover .orb,body[data-theme="win98"] .gitem:hover .orb{transform:none}
 /* widgets */
 #widgets{position:absolute;inset:0;z-index:3;pointer-events:none}
-.widget{position:absolute;width:190px;pointer-events:auto;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--winBorder);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,30,60,.35);color:var(--titleTx);padding:10px 12px;touch-action:none}
-.widget h4{margin:-4px -4px 4px;padding:4px 4px 2px;min-height:34px;font-size:12px;letter-spacing:.06em;opacity:.9;cursor:grab;display:flex;align-items:center;gap:6px;border-radius:8px}
+.widget{position:absolute;width:190px;pointer-events:auto;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--winBorder);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,30,60,.35);color:var(--titleTx);padding:10px 12px;touch-action:pan-y}
+.widget h4{margin:-4px -4px 4px;padding:4px 4px 2px;min-height:34px;font-size:12px;letter-spacing:.06em;opacity:.9;cursor:grab;display:flex;align-items:center;gap:6px;border-radius:8px;touch-action:none}
+body.widget-editing .widget{touch-action:none}
 .widget h4:active{cursor:grabbing}
 .widget .wgrip{margin-left:auto;opacity:.55;font-size:13px;letter-spacing:2px;pointer-events:none}
 .widget .big{font-size:30px;font-weight:300;line-height:1.1}
 .widget .sub{font-size:12px;opacity:.85}
-.widget textarea{width:100%;height:64px;border:none;background:rgba(255,255,255,.55);border-radius:8px;padding:6px;resize:none;touch-action:auto}
+.widget textarea{width:100%;height:64px;border:none;background:rgba(255,255,255,.55);border-radius:8px;padding:6px;resize:none;touch-action:manipulation;cursor:text}
 .meter{height:10px;background:rgba(0,0,0,.18);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#37c978,#a8e063);transition:width .8s}
 /* edit mode (long-press a widget, or 桌面右鍵 → 編輯小工具): jiggle + red × */
 .widget .wx{display:none;position:absolute;top:-13px;right:-13px;z-index:5;width:34px;height:34px;border-radius:50%;
@@ -716,7 +724,7 @@ body[data-theme="dos"] #powerBtn{border-radius:6px;background:#000;color:#33ff66
 #dos{background:#000;color:#33ff66;font-family:ui-monospace,Menlo,Consolas,monospace;align-items:stretch;justify-content:flex-start;text-align:left;padding:14px;cursor:text}
 #dosOut{flex:1;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:15px;line-height:1.5}
 #dosLine{display:flex;gap:6px;font-size:15px}
-#dosIn{flex:1;background:none;border:none;outline:none;color:#33ff66;font:inherit;caret-color:#33ff66;min-height:28px}
+#dosIn{flex:1;background:none;border:none;outline:none;color:#33ff66;font:inherit;font-size:16px;caret-color:#33ff66;min-height:28px}
 #saver{background:radial-gradient(ellipse at 50% 120%,#0d5a7a,#02141f 70%);z-index:60;cursor:pointer}
 #saverCanvas{position:absolute;inset:0}
 #saver .st{position:relative;color:#dff4ff;font-weight:300;font-size:44px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
@@ -867,7 +875,7 @@ canvas.game{display:block;width:100%;background:#0b2a44}
 .clock-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 10px}
 .clock-head h2{font-size:17px;margin:0;color:#0d3a57}
 .clock-head .hint{font-size:12px;color:#5b7d94;text-align:right}
-.clock-search{width:100%;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 3px rgba(30,90,140,.15)}
+.clock-search{width:100%;border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 3px rgba(30,90,140,.15)}
 .clock-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .clock-row{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.78);border:1px solid rgba(130,185,225,.45);border-radius:16px;padding:10px 12px;box-shadow:0 3px 10px rgba(30,90,140,.10);min-width:0}
 .clock-row .dn{font-size:17px;flex:0 0 22px;text-align:center;line-height:1}
@@ -2171,9 +2179,45 @@ document.addEventListener("pointerup",function(e){
  ev.__tapSynth=true;st.el.dispatchEvent(ev)},{passive:true});
 document.addEventListener("click",function(e){
  if(e.__tapSynth||!e.detail)return;
+ /* never eat a field's (or its label's) native click: on iOS that click
+    is part of focusing the field and raising the keyboard */
+ if(e.target&&e.target.closest
+  &&e.target.closest("input,textarea,select,label,a,[contenteditable]"))return;
  if(Date.now()-tapSynthGuard.t<800
   &&Math.hypot(e.clientX-tapSynthGuard.x,e.clientY-tapSynthGuard.y)<28){
   e.preventDefault();e.stopPropagation()}},true);
+/* Field focus assist: iPad/iPhone Safari sometimes drops the native
+   focus for a field inside a scrollable, backdrop-filtered window —
+   the tap lands but no caret or keyboard appears. Re-assert focus on a
+   short, still tap, synchronously inside the gesture (pointerup and
+   touchend), which is what iOS requires to raise the keyboard. A
+   scroll (movement / pointercancel) or a long press never focuses. */
+var fieldTap=null;
+function fieldOf(target){
+ if(!target||!target.closest)return null;
+ var f=target.closest("input,textarea,[contenteditable]");
+ if(!f){var lab=target.closest("label");
+  if(lab)f=lab.querySelector("input,textarea")}
+ if(!f||f.disabled||f.readOnly)return null;
+ var ty=(f.type||"").toLowerCase();
+ if(["file","color","range","checkbox","radio","hidden","button","submit"]
+  .indexOf(ty)>=0)return null;
+ return f}
+function fieldTapFocus(target,x,y){
+ if(!fieldTap)return;var st=fieldTap;
+ if(Date.now()-st.t>900||Math.hypot(x-st.x,y-st.y)>14){fieldTap=null;return}
+ if(fieldOf(target)!==st.f)return;
+ if(document.activeElement!==st.f){
+  try{st.f.focus({preventScroll:true})}catch(err){st.f.focus()}}}
+document.addEventListener("pointerdown",function(e){
+ var f=fieldOf(e.target);
+ fieldTap=f?{f:f,x:e.clientX,y:e.clientY,t:Date.now()}:null},{passive:true});
+document.addEventListener("pointercancel",function(){fieldTap=null},{passive:true});
+document.addEventListener("pointerup",function(e){
+ fieldTapFocus(e.target,e.clientX,e.clientY)},{passive:true});
+document.addEventListener("touchend",function(e){
+ var t=e.changedTouches&&e.changedTouches[0];
+ if(t)fieldTapFocus(e.target,t.clientX,t.clientY)},{passive:true});
 /* click sound on UI (Vista/Aero/Win7) */
 document.addEventListener("click",function(e){if(e.target.closest("button,.dicon,.sapp,.gitem,.tab,.list li"))clickSound()});
 /* ================= bubbles (Aero/Vista/Win7/Aqua only) ================= */
@@ -3519,11 +3563,17 @@ function tapActivate(el,fn){
   armed=true;sx=e.clientX;sy=e.clientY;st=Date.now();el.classList.add("pressed")});
  el.addEventListener("pointerup",function(e){
   el.classList.remove("pressed");if(!armed)return;armed=false;
+  /* a tap that lands on a field inside this control belongs to the
+     field (focus/keyboard), never to the control's activation */
+  if(e.target&&e.target.closest
+   &&e.target.closest("input,textarea,select,label,a,[contenteditable]"))return;
   if(Math.hypot(e.clientX-sx,e.clientY-sy)>14||Date.now()-st>900)return;
   e.preventDefault();e.stopPropagation();last=Date.now();
   tapGuard={t:last,x:e.clientX,y:e.clientY};fn()});
  el.addEventListener("pointercancel",function(){armed=false;el.classList.remove("pressed")});
  el.addEventListener("click",function(e){
+  if(e.target&&e.target.closest
+   &&e.target.closest("input,textarea,select,label,a,[contenteditable]"))return;
   if(Date.now()-last<800){e.preventDefault();e.stopPropagation();return}
   /* the tap may have re-rendered this control (calendar day, month nav):
      the trailing synthetic click can land on the fresh element at the
